@@ -37,7 +37,7 @@ Not medical advice. Stop any movement that causes sharp, radiating, or worsening
 ## 3. How to progress (every phase)
 
 - **Double progression:** choose a weight that lets you finish the target reps with the target reps in reserve (RIR). When you hit the top of the range on all sets, add weight next time (5 lb barbell, 5 lb per DB on presses, 2.5 lb per DB on isolation).
-- **Rest:** 90-120 s on main lifts, 45-60 s on superset pairs (A1/A2 means alternate the two).
+- **Rest:** 90-120 s on main lifts. Supersets alternate the pair with 60-75 s between (max 2 pairs per lift day).
 - **Deloads:** weeks 4 and 8. Same weights as the previous week, one fewer set per exercise, RIR 4.
 - **Week 12** is the test week (section 9).
 
@@ -60,120 +60,187 @@ Starting loads are guesses from your numbers. Adjust to hit the RIR. If a day ru
 
 ## 4. Phase 1: Rebuild and stabilize (weeks 1-4)
 
+Straight sets (plain numbers) are done one exercise at a time with full rest. Supersets (A1/A2, B1/B2) alternate the pair with about 60-75 s between exercises. There are at most 2 superset pairs per lift day.
+
 ### Upper A (push + shoulders)
-Warm-up: band or cable external rotation 2 x 12-15 / side, push-up plus 2 x 10.
+Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Push-up plus 2 x 10; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| 1A | Flat DB bench press | 3 x 8-10 | start ~45-50s |
-| 1B | Single-arm cable row | 3 x 10-12 / side | |
-| 2A | Single-arm seated DB shoulder press | 3 x 8-10 / side | start ~30-35s, left side first, match reps on the right |
-| 2B | Face pull | 3 x 15 | |
-| 3A | DB or cable lateral raise | 3 x 12-15 | strict, light |
-| 3B | Triceps rope pressdown | 3 x 10-12 | |
-| 4 | Push-ups | 2 sets, RIR 2 | required (chest volume) |
+| 1 | Flat DB bench press | 3 x 8-10 | Weight is per dumbbell. Neutral or slight wrist angle. |
+| 2 | Single-arm cable row | 3 x 10-12 / side |  |
+| 3 | Single-arm seated DB shoulder press | 3 x 8-10 / side | Left side first, match reps on the right. |
+| A1 | Face pull | 3 x 15 |  |
+| A2 | Push-ups | 2 x 10-15 | Stop with 2 reps in reserve. |
+| B1 | Lateral raise (DB or cable) | 3 x 12-15 | Strict form, light. |
+| B2 | Triceps rope pressdown | 3 x 10-12 |  |
 
 ### Lower A (squat pattern + stability)
+Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the first lift.
+
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| 1 | Goblet squat | 3 x 8-10 | start ~40-50 lb DB, brace hard |
-| 2A | Leg press | 3 x 10-12 | |
-| 2B | Machine hip abduction | 2 x 12-15 | glute medius |
-| 3A | DB split squat | 3 x 8 / leg | light |
-| 3B | Machine hip adduction | 2 x 12-15 | |
-| 4A | 45-degree back extension | 3 x 10-12 | bodyweight, 1-2 s pause at top, RIR 3+ |
-| 4B | Single-leg standing calf raise | 3 x 12-15 | |
-| 5A | Seated calf raise (soleus) | 3 x 12-15 | |
-| 5B | Tibialis raise | 2 x 20 | |
+| 1 | Goblet squat | 3 x 8-10 | Brace hard, stay tall. |
+| 2 | Leg press | 3 x 10-12 |  |
+| 3 | DB split squat | 3 x 8 / side | Weight is per dumbbell. |
+| 4 | 45-degree back extension | 3 x 10-12 | Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve. |
+| 5 | Single-leg standing calf raise | 3 x 12-15 |  |
+| A1 | Machine hip abduction | 2 x 12-15 |  |
+| A2 | Machine hip adduction | 2 x 12-15 |  |
+| B1 | Seated calf raise (soleus) | 3 x 12-15 |  |
+| B2 | Tibialis raise | 2 x 15-20 |  |
 
 ### Upper B (pull + arms)
-Warm-up: external rotation 2 x 12-15 / side.
+Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Scapular pull-ups x 8.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| 1 | Pull-up work | 3-4 sets | 3-5 negatives (4-5 s down), then 1-2 sets of band-assisted pull-ups to 1 rep short of failure |
-| 2A | Neutral-grip lat pulldown | 3 x 8-12 | start ~100-110 |
-| 2B | Cable fly or pec deck | 2 x 12-15 | chest, light on the elbow |
-| 3 | Chest-supported single-arm DB row | 3 x 10 / side | start with the left |
-| 4A | Incline DB curl | 3 x 10-12 | |
-| 4B | Overhead cable triceps extension | 3 x 10-12 | |
-| 5A | Reverse pec deck | 3 x 12-15 | |
-| 5B | Lateral raise | 3 x 12-15 | |
-| 6A | Hammer curl | 2 x 10-12 | |
-| 6B | Wrist flexion / extension | 2 x 15 | 3-4 s lowering, elbow protection |
+| 1 | Pull-up work (negatives, then band-assisted) | 3 x 3-5 | 3-5 negatives with a 4-5 s lowering, then 1-2 sets of band-assisted pull-ups to 1 rep short of failure. |
+| 2 | Neutral-grip lat pulldown | 3 x 8-12 |  |
+| 3 | Cable fly or pec deck | 2 x 12-15 |  |
+| 4 | Chest-supported single-arm DB row | 3 x 10 / side | Start with the left. |
+| A1 | Incline DB curl | 3 x 10-12 |  |
+| A2 | Overhead cable triceps extension | 3 x 10-12 |  |
+| B1 | Reverse pec deck | 3 x 12-15 |  |
+| B2 | Lateral raise | 3 x 12-15 |  |
+| 5 | Hammer curl | 2 x 10-12 |  |
+| 6 | Wrist flexion / extension | 2 x 15 | 3-4 s lowering. Elbow protection. |
 
 ### Lower B (hinge + posterior chain)
+Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets on the first lift.
+
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| 1 | Romanian deadlift (barbell or DB) | 3 x 8-10 | start ~95-115 lb barbell, hips back, neutral spine |
-| 2A | Hip thrust or glute bridge | 3 x 10-12 | |
-| 2B | Lying or seated leg curl | 3 x 10-12 | 60 s rest |
-| 3 | DB step-up | 3 x 8 / leg | |
-| 4A | Farmer's carry | 3 x 40 m | heavy, tall posture |
-| 4B | Single-arm DB shrug | 2 x 10-12 / side | upper traps, left shoulder |
+| 1 | Romanian deadlift | 3 x 8-10 | Hips back, neutral spine. Bar weight total. |
+| 2 | DB step-up | 3 x 8 / side | Weight is per dumbbell. |
+| A1 | Hip thrust or glute bridge | 3 x 10-12 |  |
+| A2 | Lying or seated leg curl | 3 x 10-12 |  |
+| B1 | Farmer's carry | 3 x 40 m | Meters. Weight per hand. Tall posture. |
+| B2 | Single-arm DB shrug | 2 x 10-12 / side |  |
 
 ## 5. Phase 2: Build (weeks 5-8)
 
-### Upper A
+Barbell bench is optional on Upper A: if the elbow feels fine, swap the incline press for 2-3 moderate barbell sets of 8-10 (neutral or slightly wider grip). If the elbow complains, drop it.
+
+### Upper A (push + shoulders)
+Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Push-up plus 2 x 10; Ramp-up sets on the first lift.
+
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| A1 | Flat DB bench press | 4 x 6-8 | stay on DBs |
-| A2 | Single-arm cable row | 4 x 10-12 / side | |
-| B1 | DB shoulder press | 3-4 x 6-8 | 2 of the sets single-arm, left first |
-| B2 | Face pull | 3 x 15 | |
-| C1 | Incline DB press | 3 x 10-12 | |
-| C2 | Lateral raise | 3 x 12-15 | |
-| D1 | Triceps rope pressdown | 3 x 10-12 | |
-| D2 | Cable external rotation | 2 x 12-15 / side | |
+| 1 | Flat DB bench press | 4 x 6-8 | Weight is per dumbbell. Stay on DBs. |
+| 2 | Single-arm cable row | 4 x 10-12 / side |  |
+| 3 | DB shoulder press | 2 x 6-8 | Two-arm sets. |
+| 4 | Single-arm DB shoulder press | 2 x 6-8 / side | Left first. |
+| 5 | Incline DB press | 3 x 10-12 | Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine. |
+| A1 | Face pull | 3 x 15 |  |
+| A2 | Cable external rotation | 2 x 12-15 / side |  |
+| B1 | Lateral raise | 3 x 12-15 |  |
+| B2 | Triceps rope pressdown | 3 x 10-12 |  |
 
-Barbell bench is optional here: if the elbow feels fine, swap C1 for 2-3 moderate sets of 8-10 on barbell (neutral or slightly wider grip). If the elbow complains, drop it.
+### Lower A (squat pattern + stability)
+Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the first lift.
 
-### Lower A
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| 1 | Barbell back squat (safeties set) | 4 x 6-8 | start ~95-115 lb, add weight weekly |
-| 2A | Leg press | 3 x 10-12 | |
-| 2B | Machine hip abduction | 2 x 12-15 | |
-| 3A | DB split squat | 3 x 8 / leg | heavier |
-| 3B | Machine hip adduction | 2 x 12-15 | |
-| 4A | 45-degree back extension | 3 x 10-12 | bodyweight or light, pause at top, RIR 3+ |
-| 4B | Single-leg calf raise | 3 x 15 | |
-| 5A | Seated calf raise (soleus) | 3 x 12-15 | |
-| 5B | Tibialis raise | 2 x 20 | |
+| 1 | Barbell back squat (safeties set) | 4 x 6-8 | Bar weight total. |
+| 2 | Leg press | 3 x 10-12 |  |
+| 3 | DB split squat | 3 x 8 / side | Weight is per dumbbell. |
+| 4 | 45-degree back extension | 3 x 10-12 | Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve. |
+| 5 | Single-leg standing calf raise | 3 x 12-15 |  |
+| A1 | Machine hip abduction | 2 x 12-15 |  |
+| A2 | Machine hip adduction | 2 x 12-15 |  |
+| B1 | Seated calf raise (soleus) | 3 x 12-15 |  |
+| B2 | Tibialis raise | 2 x 15-20 |  |
 
-### Upper B
+### Upper B (pull + arms)
+Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Scapular pull-ups x 8.
+
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| 1 | Pull-up work | 4 sets | negatives + band-assisted, add a rep to your best set every 1-2 weeks |
-| 2A | Chest-supported T-bar or machine row | 3 x 8-10 | |
-| 2B | Pec deck or cable fly | 2-3 x 12-15 | |
-| 3 | Lat pulldown | 2 x 10-12 | |
-| 4A | Incline DB curl | 3 x 10-12 | |
-| 4B | Overhead cable triceps extension | 3 x 10-12 | |
-| 5A | Reverse pec deck | 3 x 12-15 | |
-| 5B | Lateral raise | 3 x 12-15 | |
-| 6A | Hammer curl | 3 x 10-12 | |
-| 6B | Wrist flexion / extension | 2 x 15 | 3-4 s lowering |
+| 1 | Pull-up work (negatives, then band-assisted) | 4 x 3-5 | Negatives plus band-assisted sets. Add a rep to your best set every 1-2 weeks. |
+| 2 | Chest-supported T-bar or machine row | 3 x 8-10 |  |
+| 3 | Cable fly or pec deck | 3 x 12-15 |  |
+| 4 | Lat pulldown | 2 x 10-12 |  |
+| A1 | Incline DB curl | 3 x 10-12 |  |
+| A2 | Overhead cable triceps extension | 3 x 10-12 |  |
+| B1 | Reverse pec deck | 3 x 12-15 |  |
+| B2 | Lateral raise | 3 x 12-15 |  |
+| 5 | Hammer curl | 3 x 10-12 |  |
+| 6 | Wrist flexion / extension | 2 x 15 | 3-4 s lowering. |
 
-### Lower B
+### Lower B (hinge + posterior chain)
+Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets on the first lift.
+
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
-| 1 | Trap-bar deadlift (higher handles at first) | 4 x 5-6 | start ~135, +10 lb per week if smooth |
-| 2 | Romanian deadlift | 2 x 8-10 | |
-| 3A | Hip thrust | 3 x 10 | |
-| 3B | Leg curl | 3 x 10-12 | 60 s rest |
-| 4A | Suitcase carry | 3 x 30 m / side | anti-lean |
-| 4B | Single-arm DB shrug | 2 x 10-12 / side | |
+| 1 | Trap-bar deadlift (higher handles at first) | 4 x 5-6 | Total weight on the bar. |
+| 2 | Romanian deadlift | 2 x 8-10 |  |
+| A1 | Hip thrust | 3 x 10-12 |  |
+| A2 | Leg curl | 3 x 10-12 |  |
+| B1 | Suitcase carry | 3 x 30 m / side | Meters per side. Resist leaning. |
+| B2 | Single-arm DB shrug | 2 x 10-12 / side |  |
 
 ## 6. Phase 3: Strength and peak (weeks 9-12)
 
-Same structure as Phase 2, with heavier main lifts. Top sets at RIR 1-2, then 1-2 back-off sets about 10% lighter.
+Heavier main lifts than Phase 2: top sets at RIR 1-2, then 1-2 back-off sets about 10% lighter. Stay on the trap bar for deadlifts. Dips and support holds stay out until the left shoulder and elbow clearly feel fine. An optional curl and pressdown finisher is fine on Upper A, but if you add it, cut the incline press to 2 sets.
 
-- **Upper A:** DB bench 4 x 5-7, DB shoulder press 3-4 x 5-7, same accessories. An optional curl and pressdown finisher is fine, but if you add it, cut incline DB press to 2 sets.
-- **Lower A:** back squat 4 x 5-6 (top set + back-offs), same accessories.
-- **Upper B:** same as Phase 2, with your best pull-up work. A T-bar or barbell row is fine if your back feels great; otherwise keep the chest-supported version.
-- **Lower B:** trap-bar deadlift 4 x 4-5. Stay on the trap bar for the whole program; conventional deadlifts are not part of this plan.
-- Dips and support holds are left out until the left shoulder and elbow clearly feel fine.
+### Upper A (push + shoulders)
+Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Push-up plus 2 x 10; Ramp-up sets on the first lift.
+
+| # | Exercise | Sets x reps | Notes |
+|---|---|---|---|
+| 1 | Flat DB bench press | 4 x 5-7 | Weight is per dumbbell. Stay on DBs. |
+| 2 | Single-arm cable row | 4 x 10-12 / side |  |
+| 3 | DB shoulder press | 2 x 5-7 | Two-arm sets. |
+| 4 | Single-arm DB shoulder press | 2 x 5-7 / side | Left first. |
+| 5 | Incline DB press | 3 x 10-12 | Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine. |
+| A1 | Face pull | 3 x 15 |  |
+| A2 | Cable external rotation | 2 x 12-15 / side |  |
+| B1 | Lateral raise | 3 x 12-15 |  |
+| B2 | Triceps rope pressdown | 3 x 10-12 |  |
+
+### Lower A (squat pattern + stability)
+Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the first lift.
+
+| # | Exercise | Sets x reps | Notes |
+|---|---|---|---|
+| 1 | Barbell back squat (safeties set) | 4 x 5-6 | Bar weight total. |
+| 2 | Leg press | 3 x 10-12 |  |
+| 3 | DB split squat | 3 x 8 / side | Weight is per dumbbell. |
+| 4 | 45-degree back extension | 3 x 10-12 | Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve. |
+| 5 | Single-leg standing calf raise | 3 x 12-15 |  |
+| A1 | Machine hip abduction | 2 x 12-15 |  |
+| A2 | Machine hip adduction | 2 x 12-15 |  |
+| B1 | Seated calf raise (soleus) | 3 x 12-15 |  |
+| B2 | Tibialis raise | 2 x 15-20 |  |
+
+### Upper B (pull + arms)
+Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Scapular pull-ups x 8.
+
+| # | Exercise | Sets x reps | Notes |
+|---|---|---|---|
+| 1 | Pull-up work (negatives, then band-assisted) | 4 x 3-5 | Negatives plus band-assisted sets. Add a rep to your best set every 1-2 weeks. |
+| 2 | Chest-supported T-bar or machine row | 3 x 8-10 |  |
+| 3 | Cable fly or pec deck | 3 x 12-15 |  |
+| 4 | Lat pulldown | 2 x 10-12 |  |
+| A1 | Incline DB curl | 3 x 10-12 |  |
+| A2 | Overhead cable triceps extension | 3 x 10-12 |  |
+| B1 | Reverse pec deck | 3 x 12-15 |  |
+| B2 | Lateral raise | 3 x 12-15 |  |
+| 5 | Hammer curl | 3 x 10-12 |  |
+| 6 | Wrist flexion / extension | 2 x 15 | 3-4 s lowering. |
+
+### Lower B (hinge + posterior chain)
+Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets on the first lift.
+
+| # | Exercise | Sets x reps | Notes |
+|---|---|---|---|
+| 1 | Trap-bar deadlift (higher handles at first) | 4 x 4-5 | Total weight on the bar. |
+| 2 | Romanian deadlift | 2 x 8-10 |  |
+| A1 | Hip thrust | 3 x 10-12 |  |
+| A2 | Leg curl | 3 x 10-12 |  |
+| B1 | Suitcase carry | 3 x 30 m / side | Meters per side. Resist leaning. |
+| B2 | Single-arm DB shrug | 2 x 10-12 / side |  |
 
 ## 7. Core, stretching, calisthenics, and home block
 

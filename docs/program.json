@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "title": "12-Week Rebuild",
  "updated": "2026-12-18",
  "goals": "Recomp at ~205-210 lb, rebuild strength safely, 5K at ~9:00/mi, strict pull-ups.",
@@ -105,7 +105,7 @@
      {
       "id": "db-bench",
       "name": "Flat DB bench press",
-      "tag": "1A",
+      "tag": "1",
       "sets": 3,
       "reps": [
        8,
@@ -120,7 +120,7 @@
      {
       "id": "sa-cable-row",
       "name": "Single-arm cable row",
-      "tag": "1B",
+      "tag": "2",
       "sets": 3,
       "reps": [
        10,
@@ -135,7 +135,7 @@
      {
       "id": "sa-db-press",
       "name": "Single-arm seated DB shoulder press",
-      "tag": "2A",
+      "tag": "3",
       "sets": 3,
       "reps": [
        8,
@@ -150,7 +150,7 @@
      {
       "id": "face-pull",
       "name": "Face pull",
-      "tag": "2B",
+      "tag": "A1",
       "sets": 3,
       "reps": [
        15,
@@ -163,9 +163,24 @@
       "note": ""
      },
      {
+      "id": "pushups",
+      "name": "Push-ups",
+      "tag": "A2",
+      "sets": 2,
+      "reps": [
+       10,
+       15
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Stop with 2 reps in reserve."
+     },
+     {
       "id": "lat-raise",
       "name": "Lateral raise (DB or cable)",
-      "tag": "3A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -180,7 +195,7 @@
      {
       "id": "rope-pressdown",
       "name": "Triceps rope pressdown",
-      "tag": "3B",
+      "tag": "B2",
       "sets": 3,
       "reps": [
        10,
@@ -191,28 +206,13 @@
       "kind": "weight",
       "side": false,
       "note": ""
-     },
-     {
-      "id": "pushups",
-      "name": "Push-ups",
-      "tag": "4",
-      "sets": 2,
-      "reps": [
-       10,
-       15
-      ],
-      "start": 0,
-      "inc": 5,
-      "kind": "bw",
-      "side": false,
-      "note": "Stop with 2 reps in reserve."
      }
     ],
     "2": [
      {
       "id": "db-bench",
       "name": "Flat DB bench press",
-      "tag": "A1",
+      "tag": "1",
       "sets": 4,
       "reps": [
        6,
@@ -227,7 +227,7 @@
      {
       "id": "sa-cable-row",
       "name": "Single-arm cable row",
-      "tag": "A2",
+      "tag": "2",
       "sets": 4,
       "reps": [
        10,
@@ -242,7 +242,7 @@
      {
       "id": "db-press",
       "name": "DB shoulder press",
-      "tag": "B1",
+      "tag": "3",
       "sets": 2,
       "reps": [
        6,
@@ -257,7 +257,7 @@
      {
       "id": "sa-db-press",
       "name": "Single-arm DB shoulder press",
-      "tag": "B1",
+      "tag": "4",
       "sets": 2,
       "reps": [
        6,
@@ -270,24 +270,9 @@
       "note": "Left first."
      },
      {
-      "id": "face-pull",
-      "name": "Face pull",
-      "tag": "B2",
-      "sets": 3,
-      "reps": [
-       15,
-       15
-      ],
-      "start": 30,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "incline-press",
       "name": "Incline DB press",
-      "tag": "C1",
+      "tag": "5",
       "sets": 3,
       "reps": [
        10,
@@ -300,9 +285,39 @@
       "note": "Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine."
      },
      {
+      "id": "face-pull",
+      "name": "Face pull",
+      "tag": "A1",
+      "sets": 3,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "cable-ext-rot",
+      "name": "Cable external rotation",
+      "tag": "A2",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 10,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     },
+     {
       "id": "lat-raise",
       "name": "Lateral raise",
-      "tag": "C2",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -317,7 +332,7 @@
      {
       "id": "rope-pressdown",
       "name": "Triceps rope pressdown",
-      "tag": "D1",
+      "tag": "B2",
       "sets": 3,
       "reps": [
        10,
@@ -327,21 +342,6 @@
       "inc": 5,
       "kind": "weight",
       "side": false,
-      "note": ""
-     },
-     {
-      "id": "cable-ext-rot",
-      "name": "Cable external rotation",
-      "tag": "D2",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 10,
-      "inc": 2.5,
-      "kind": "weight",
-      "side": true,
       "note": ""
      }
     ],
@@ -349,7 +349,7 @@
      {
       "id": "db-bench",
       "name": "Flat DB bench press",
-      "tag": "A1",
+      "tag": "1",
       "sets": 4,
       "reps": [
        5,
@@ -364,7 +364,7 @@
      {
       "id": "sa-cable-row",
       "name": "Single-arm cable row",
-      "tag": "A2",
+      "tag": "2",
       "sets": 4,
       "reps": [
        10,
@@ -379,7 +379,7 @@
      {
       "id": "db-press",
       "name": "DB shoulder press",
-      "tag": "B1",
+      "tag": "3",
       "sets": 2,
       "reps": [
        5,
@@ -394,7 +394,7 @@
      {
       "id": "sa-db-press",
       "name": "Single-arm DB shoulder press",
-      "tag": "B1",
+      "tag": "4",
       "sets": 2,
       "reps": [
        5,
@@ -407,24 +407,9 @@
       "note": "Left first."
      },
      {
-      "id": "face-pull",
-      "name": "Face pull",
-      "tag": "B2",
-      "sets": 3,
-      "reps": [
-       15,
-       15
-      ],
-      "start": 30,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "incline-press",
       "name": "Incline DB press",
-      "tag": "C1",
+      "tag": "5",
       "sets": 3,
       "reps": [
        10,
@@ -437,9 +422,39 @@
       "note": "Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine."
      },
      {
+      "id": "face-pull",
+      "name": "Face pull",
+      "tag": "A1",
+      "sets": 3,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "cable-ext-rot",
+      "name": "Cable external rotation",
+      "tag": "A2",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 10,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     },
+     {
       "id": "lat-raise",
       "name": "Lateral raise",
-      "tag": "C2",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -454,7 +469,7 @@
      {
       "id": "rope-pressdown",
       "name": "Triceps rope pressdown",
-      "tag": "D1",
+      "tag": "B2",
       "sets": 3,
       "reps": [
        10,
@@ -464,21 +479,6 @@
       "inc": 5,
       "kind": "weight",
       "side": false,
-      "note": ""
-     },
-     {
-      "id": "cable-ext-rot",
-      "name": "Cable external rotation",
-      "tag": "D2",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 10,
-      "inc": 2.5,
-      "kind": "weight",
-      "side": true,
       "note": ""
      }
     ]
@@ -513,7 +513,7 @@
      {
       "id": "leg-press",
       "name": "Leg press",
-      "tag": "2A",
+      "tag": "2",
       "sets": 3,
       "reps": [
        10,
@@ -526,24 +526,9 @@
       "note": ""
      },
      {
-      "id": "hip-abduction",
-      "name": "Machine hip abduction",
-      "tag": "2B",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 50,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "split-squat",
       "name": "DB split squat",
-      "tag": "3A",
+      "tag": "3",
       "sets": 3,
       "reps": [
        8,
@@ -556,24 +541,9 @@
       "note": "Weight is per dumbbell."
      },
      {
-      "id": "hip-adduction",
-      "name": "Machine hip adduction",
-      "tag": "3B",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 50,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "back-ext",
       "name": "45-degree back extension",
-      "tag": "4A",
+      "tag": "4",
       "sets": 3,
       "reps": [
        10,
@@ -588,7 +558,7 @@
      {
       "id": "sl-calf-raise",
       "name": "Single-leg standing calf raise",
-      "tag": "4B",
+      "tag": "5",
       "sets": 3,
       "reps": [
        12,
@@ -601,9 +571,39 @@
       "note": ""
      },
      {
+      "id": "hip-abduction",
+      "name": "Machine hip abduction",
+      "tag": "A1",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-adduction",
+      "name": "Machine hip adduction",
+      "tag": "A2",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
       "id": "seated-calf",
       "name": "Seated calf raise (soleus)",
-      "tag": "5A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -618,7 +618,7 @@
      {
       "id": "tib-raise",
       "name": "Tibialis raise",
-      "tag": "5B",
+      "tag": "B2",
       "sets": 2,
       "reps": [
        15,
@@ -650,7 +650,7 @@
      {
       "id": "leg-press",
       "name": "Leg press",
-      "tag": "2A",
+      "tag": "2",
       "sets": 3,
       "reps": [
        10,
@@ -663,24 +663,9 @@
       "note": ""
      },
      {
-      "id": "hip-abduction",
-      "name": "Machine hip abduction",
-      "tag": "2B",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 50,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "split-squat",
       "name": "DB split squat",
-      "tag": "3A",
+      "tag": "3",
       "sets": 3,
       "reps": [
        8,
@@ -693,24 +678,9 @@
       "note": "Weight is per dumbbell."
      },
      {
-      "id": "hip-adduction",
-      "name": "Machine hip adduction",
-      "tag": "3B",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 50,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "back-ext",
       "name": "45-degree back extension",
-      "tag": "4A",
+      "tag": "4",
       "sets": 3,
       "reps": [
        10,
@@ -725,7 +695,7 @@
      {
       "id": "sl-calf-raise",
       "name": "Single-leg standing calf raise",
-      "tag": "4B",
+      "tag": "5",
       "sets": 3,
       "reps": [
        12,
@@ -738,9 +708,39 @@
       "note": ""
      },
      {
+      "id": "hip-abduction",
+      "name": "Machine hip abduction",
+      "tag": "A1",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-adduction",
+      "name": "Machine hip adduction",
+      "tag": "A2",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
       "id": "seated-calf",
       "name": "Seated calf raise (soleus)",
-      "tag": "5A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -755,7 +755,7 @@
      {
       "id": "tib-raise",
       "name": "Tibialis raise",
-      "tag": "5B",
+      "tag": "B2",
       "sets": 2,
       "reps": [
        15,
@@ -787,7 +787,7 @@
      {
       "id": "leg-press",
       "name": "Leg press",
-      "tag": "2A",
+      "tag": "2",
       "sets": 3,
       "reps": [
        10,
@@ -800,24 +800,9 @@
       "note": ""
      },
      {
-      "id": "hip-abduction",
-      "name": "Machine hip abduction",
-      "tag": "2B",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 50,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "split-squat",
       "name": "DB split squat",
-      "tag": "3A",
+      "tag": "3",
       "sets": 3,
       "reps": [
        8,
@@ -830,24 +815,9 @@
       "note": "Weight is per dumbbell."
      },
      {
-      "id": "hip-adduction",
-      "name": "Machine hip adduction",
-      "tag": "3B",
-      "sets": 2,
-      "reps": [
-       12,
-       15
-      ],
-      "start": 50,
-      "inc": 5,
-      "kind": "weight",
-      "side": false,
-      "note": ""
-     },
-     {
       "id": "back-ext",
       "name": "45-degree back extension",
-      "tag": "4A",
+      "tag": "4",
       "sets": 3,
       "reps": [
        10,
@@ -862,7 +832,7 @@
      {
       "id": "sl-calf-raise",
       "name": "Single-leg standing calf raise",
-      "tag": "4B",
+      "tag": "5",
       "sets": 3,
       "reps": [
        12,
@@ -875,9 +845,39 @@
       "note": ""
      },
      {
+      "id": "hip-abduction",
+      "name": "Machine hip abduction",
+      "tag": "A1",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-adduction",
+      "name": "Machine hip adduction",
+      "tag": "A2",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
       "id": "seated-calf",
       "name": "Seated calf raise (soleus)",
-      "tag": "5A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -892,7 +892,7 @@
      {
       "id": "tib-raise",
       "name": "Tibialis raise",
-      "tag": "5B",
+      "tag": "B2",
       "sets": 2,
       "reps": [
        15,
@@ -936,7 +936,7 @@
      {
       "id": "lat-pulldown",
       "name": "Neutral-grip lat pulldown",
-      "tag": "2A",
+      "tag": "2",
       "sets": 3,
       "reps": [
        8,
@@ -951,7 +951,7 @@
      {
       "id": "pec-fly",
       "name": "Cable fly or pec deck",
-      "tag": "2B",
+      "tag": "3",
       "sets": 2,
       "reps": [
        12,
@@ -966,7 +966,7 @@
      {
       "id": "cs-sa-row",
       "name": "Chest-supported single-arm DB row",
-      "tag": "3",
+      "tag": "4",
       "sets": 3,
       "reps": [
        10,
@@ -981,7 +981,7 @@
      {
       "id": "incline-curl",
       "name": "Incline DB curl",
-      "tag": "4A",
+      "tag": "A1",
       "sets": 3,
       "reps": [
        10,
@@ -996,7 +996,7 @@
      {
       "id": "oh-tri-ext",
       "name": "Overhead cable triceps extension",
-      "tag": "4B",
+      "tag": "A2",
       "sets": 3,
       "reps": [
        10,
@@ -1011,7 +1011,7 @@
      {
       "id": "rev-pec-deck",
       "name": "Reverse pec deck",
-      "tag": "5A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -1026,7 +1026,7 @@
      {
       "id": "lat-raise",
       "name": "Lateral raise",
-      "tag": "5B",
+      "tag": "B2",
       "sets": 3,
       "reps": [
        12,
@@ -1041,7 +1041,7 @@
      {
       "id": "hammer-curl",
       "name": "Hammer curl",
-      "tag": "6A",
+      "tag": "5",
       "sets": 2,
       "reps": [
        10,
@@ -1056,7 +1056,7 @@
      {
       "id": "wrist-curl",
       "name": "Wrist flexion / extension",
-      "tag": "6B",
+      "tag": "6",
       "sets": 2,
       "reps": [
        15,
@@ -1088,7 +1088,7 @@
      {
       "id": "tbar-row",
       "name": "Chest-supported T-bar or machine row",
-      "tag": "2A",
+      "tag": "2",
       "sets": 3,
       "reps": [
        8,
@@ -1103,7 +1103,7 @@
      {
       "id": "pec-fly",
       "name": "Cable fly or pec deck",
-      "tag": "2B",
+      "tag": "3",
       "sets": 3,
       "reps": [
        12,
@@ -1118,7 +1118,7 @@
      {
       "id": "lat-pulldown",
       "name": "Lat pulldown",
-      "tag": "3",
+      "tag": "4",
       "sets": 2,
       "reps": [
        10,
@@ -1133,7 +1133,7 @@
      {
       "id": "incline-curl",
       "name": "Incline DB curl",
-      "tag": "4A",
+      "tag": "A1",
       "sets": 3,
       "reps": [
        10,
@@ -1148,7 +1148,7 @@
      {
       "id": "oh-tri-ext",
       "name": "Overhead cable triceps extension",
-      "tag": "4B",
+      "tag": "A2",
       "sets": 3,
       "reps": [
        10,
@@ -1163,7 +1163,7 @@
      {
       "id": "rev-pec-deck",
       "name": "Reverse pec deck",
-      "tag": "5A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -1178,7 +1178,7 @@
      {
       "id": "lat-raise",
       "name": "Lateral raise",
-      "tag": "5B",
+      "tag": "B2",
       "sets": 3,
       "reps": [
        12,
@@ -1193,7 +1193,7 @@
      {
       "id": "hammer-curl",
       "name": "Hammer curl",
-      "tag": "6A",
+      "tag": "5",
       "sets": 3,
       "reps": [
        10,
@@ -1208,7 +1208,7 @@
      {
       "id": "wrist-curl",
       "name": "Wrist flexion / extension",
-      "tag": "6B",
+      "tag": "6",
       "sets": 2,
       "reps": [
        15,
@@ -1240,7 +1240,7 @@
      {
       "id": "tbar-row",
       "name": "Chest-supported T-bar or machine row",
-      "tag": "2A",
+      "tag": "2",
       "sets": 3,
       "reps": [
        8,
@@ -1255,7 +1255,7 @@
      {
       "id": "pec-fly",
       "name": "Cable fly or pec deck",
-      "tag": "2B",
+      "tag": "3",
       "sets": 3,
       "reps": [
        12,
@@ -1270,7 +1270,7 @@
      {
       "id": "lat-pulldown",
       "name": "Lat pulldown",
-      "tag": "3",
+      "tag": "4",
       "sets": 2,
       "reps": [
        10,
@@ -1285,7 +1285,7 @@
      {
       "id": "incline-curl",
       "name": "Incline DB curl",
-      "tag": "4A",
+      "tag": "A1",
       "sets": 3,
       "reps": [
        10,
@@ -1300,7 +1300,7 @@
      {
       "id": "oh-tri-ext",
       "name": "Overhead cable triceps extension",
-      "tag": "4B",
+      "tag": "A2",
       "sets": 3,
       "reps": [
        10,
@@ -1315,7 +1315,7 @@
      {
       "id": "rev-pec-deck",
       "name": "Reverse pec deck",
-      "tag": "5A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        12,
@@ -1330,7 +1330,7 @@
      {
       "id": "lat-raise",
       "name": "Lateral raise",
-      "tag": "5B",
+      "tag": "B2",
       "sets": 3,
       "reps": [
        12,
@@ -1345,7 +1345,7 @@
      {
       "id": "hammer-curl",
       "name": "Hammer curl",
-      "tag": "6A",
+      "tag": "5",
       "sets": 3,
       "reps": [
        10,
@@ -1360,7 +1360,7 @@
      {
       "id": "wrist-curl",
       "name": "Wrist flexion / extension",
-      "tag": "6B",
+      "tag": "6",
       "sets": 2,
       "reps": [
        15,
@@ -1402,9 +1402,24 @@
       "note": "Hips back, neutral spine. Bar weight total."
      },
      {
+      "id": "step-up",
+      "name": "DB step-up",
+      "tag": "2",
+      "sets": 3,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 20,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Weight is per dumbbell."
+     },
+     {
       "id": "hip-thrust",
       "name": "Hip thrust or glute bridge",
-      "tag": "2A",
+      "tag": "A1",
       "sets": 3,
       "reps": [
        10,
@@ -1419,7 +1434,7 @@
      {
       "id": "leg-curl",
       "name": "Lying or seated leg curl",
-      "tag": "2B",
+      "tag": "A2",
       "sets": 3,
       "reps": [
        10,
@@ -1429,27 +1444,12 @@
       "inc": 5,
       "kind": "weight",
       "side": false,
-      "note": "60 s rest."
-     },
-     {
-      "id": "step-up",
-      "name": "DB step-up",
-      "tag": "3",
-      "sets": 3,
-      "reps": [
-       8,
-       8
-      ],
-      "start": 20,
-      "inc": 5,
-      "kind": "weight",
-      "side": true,
-      "note": "Weight is per dumbbell."
+      "note": ""
      },
      {
       "id": "farmer-carry",
       "name": "Farmer's carry",
-      "tag": "4A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        40,
@@ -1464,7 +1464,7 @@
      {
       "id": "sa-shrug",
       "name": "Single-arm DB shrug",
-      "tag": "4B",
+      "tag": "B2",
       "sets": 2,
       "reps": [
        10,
@@ -1511,7 +1511,7 @@
      {
       "id": "hip-thrust",
       "name": "Hip thrust",
-      "tag": "3A",
+      "tag": "A1",
       "sets": 3,
       "reps": [
        10,
@@ -1526,7 +1526,7 @@
      {
       "id": "leg-curl",
       "name": "Leg curl",
-      "tag": "3B",
+      "tag": "A2",
       "sets": 3,
       "reps": [
        10,
@@ -1536,12 +1536,12 @@
       "inc": 5,
       "kind": "weight",
       "side": false,
-      "note": "60 s rest."
+      "note": ""
      },
      {
       "id": "suitcase-carry",
       "name": "Suitcase carry",
-      "tag": "4A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        30,
@@ -1556,7 +1556,7 @@
      {
       "id": "sa-shrug",
       "name": "Single-arm DB shrug",
-      "tag": "4B",
+      "tag": "B2",
       "sets": 2,
       "reps": [
        10,
@@ -1603,7 +1603,7 @@
      {
       "id": "hip-thrust",
       "name": "Hip thrust",
-      "tag": "3A",
+      "tag": "A1",
       "sets": 3,
       "reps": [
        10,
@@ -1618,7 +1618,7 @@
      {
       "id": "leg-curl",
       "name": "Leg curl",
-      "tag": "3B",
+      "tag": "A2",
       "sets": 3,
       "reps": [
        10,
@@ -1628,12 +1628,12 @@
       "inc": 5,
       "kind": "weight",
       "side": false,
-      "note": "60 s rest."
+      "note": ""
      },
      {
       "id": "suitcase-carry",
       "name": "Suitcase carry",
-      "tag": "4A",
+      "tag": "B1",
       "sets": 3,
       "reps": [
        30,
@@ -1648,7 +1648,7 @@
      {
       "id": "sa-shrug",
       "name": "Single-arm DB shrug",
-      "tag": "4B",
+      "tag": "B2",
       "sets": 2,
       "reps": [
        10,

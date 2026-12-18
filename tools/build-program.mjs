@@ -1,4 +1,9 @@
-import { writeFileSync } from "node:fs";
+// Generates docs/program.json (and optionally refreshes the lift tables in 12-week-program.md).
+//   node tools/build-program.mjs docs/program.json [12-week-program.md]
+// Tags: plain numbers are straight sets. A1/A2, B1/B2 are supersets (alternate the pair). Max 2 pairs per lift day.
+import { writeFileSync, readFileSync } from "node:fs";
+
+const PROGRAM_VERSION = 2;
 
 // ---- helpers -------------------------------------------------------------
 // ex(id, name, tag, sets, lo, hi, opts)
@@ -6,7 +11,7 @@ function ex(id, name, tag, sets, lo, hi, o = {}) {
   return {
     id, name, tag, sets, reps: [lo, hi],
     start: o.start ?? 0, inc: o.inc ?? 5,
-    kind: o.kind ?? "weight",      // weight | bw | time | dist
+    kind: o.kind ?? "weight",      // weight | bw | dist
     side: !!o.side,
     note: o.note ?? ""
   };
@@ -15,88 +20,86 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 
 // ---- Upper A -------------------------------------------------------------
 const upperA1 = [
-  ex("db-bench", "Flat DB bench press", "1A", 3, 8, 10, { start: 45, inc: 5, note: "Weight is per dumbbell. Neutral or slight wrist angle." }),
-  ex("sa-cable-row", "Single-arm cable row", "1B", 3, 10, 12, { start: 30, inc: 5, side: true }),
-  ex("sa-db-press", "Single-arm seated DB shoulder press", "2A", 3, 8, 10, { start: 30, inc: 5, side: true, note: "Left side first, match reps on the right." }),
-  ex("face-pull", "Face pull", "2B", 3, 15, 15, { start: 30, inc: 5 }),
-  ex("lat-raise", "Lateral raise (DB or cable)", "3A", 3, 12, 15, { start: 15, inc: 2.5, note: "Strict form, light." }),
-  ex("rope-pressdown", "Triceps rope pressdown", "3B", 3, 10, 12, { start: 40, inc: 5 }),
-  ex("pushups", "Push-ups", "4", 2, 10, 15, { kind: "bw", note: "Stop with 2 reps in reserve." })
+  ex("db-bench", "Flat DB bench press", "1", 3, 8, 10, { start: 45, inc: 5, note: "Weight is per dumbbell. Neutral or slight wrist angle." }),
+  ex("sa-cable-row", "Single-arm cable row", "2", 3, 10, 12, { start: 30, inc: 5, side: true }),
+  ex("sa-db-press", "Single-arm seated DB shoulder press", "3", 3, 8, 10, { start: 30, inc: 5, side: true, note: "Left side first, match reps on the right." }),
+  ex("face-pull", "Face pull", "A1", 3, 15, 15, { start: 30, inc: 5 }),
+  ex("pushups", "Push-ups", "A2", 2, 10, 15, { kind: "bw", note: "Stop with 2 reps in reserve." }),
+  ex("lat-raise", "Lateral raise (DB or cable)", "B1", 3, 12, 15, { start: 15, inc: 2.5, note: "Strict form, light." }),
+  ex("rope-pressdown", "Triceps rope pressdown", "B2", 3, 10, 12, { start: 40, inc: 5 })
 ];
 const upperA2 = [
-  ex("db-bench", "Flat DB bench press", "A1", 4, 6, 8, { start: 45, inc: 5, note: "Weight is per dumbbell. Stay on DBs." }),
-  ex("sa-cable-row", "Single-arm cable row", "A2", 4, 10, 12, { start: 30, inc: 5, side: true }),
-  ex("db-press", "DB shoulder press", "B1", 2, 6, 8, { start: 35, inc: 5, note: "Two-arm sets." }),
-  ex("sa-db-press", "Single-arm DB shoulder press", "B1", 2, 6, 8, { start: 30, inc: 5, side: true, note: "Left first." }),
-  ex("face-pull", "Face pull", "B2", 3, 15, 15, { start: 30, inc: 5 }),
-  ex("incline-press", "Incline DB press", "C1", 3, 10, 12, { start: 40, inc: 5, note: "Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine." }),
-  ex("lat-raise", "Lateral raise", "C2", 3, 12, 15, { start: 15, inc: 2.5 }),
-  ex("rope-pressdown", "Triceps rope pressdown", "D1", 3, 10, 12, { start: 40, inc: 5 }),
-  ex("cable-ext-rot", "Cable external rotation", "D2", 2, 12, 15, { start: 10, inc: 2.5, side: true })
+  ex("db-bench", "Flat DB bench press", "1", 4, 6, 8, { start: 45, inc: 5, note: "Weight is per dumbbell. Stay on DBs." }),
+  ex("sa-cable-row", "Single-arm cable row", "2", 4, 10, 12, { start: 30, inc: 5, side: true }),
+  ex("db-press", "DB shoulder press", "3", 2, 6, 8, { start: 35, inc: 5, note: "Two-arm sets." }),
+  ex("sa-db-press", "Single-arm DB shoulder press", "4", 2, 6, 8, { start: 30, inc: 5, side: true, note: "Left first." }),
+  ex("incline-press", "Incline DB press", "5", 3, 10, 12, { start: 40, inc: 5, note: "Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine." }),
+  ex("face-pull", "Face pull", "A1", 3, 15, 15, { start: 30, inc: 5 }),
+  ex("cable-ext-rot", "Cable external rotation", "A2", 2, 12, 15, { start: 10, inc: 2.5, side: true }),
+  ex("lat-raise", "Lateral raise", "B1", 3, 12, 15, { start: 15, inc: 2.5 }),
+  ex("rope-pressdown", "Triceps rope pressdown", "B2", 3, 10, 12, { start: 40, inc: 5 })
 ];
 const upperA3 = clone(upperA2);
-upperA3.find((e) => e.id === "db-bench").reps = [5, 7];
-upperA3.find((e) => e.id === "db-press").reps = [5, 7];
-upperA3.find((e) => e.id === "sa-db-press").reps = [5, 7];
+for (const id of ["db-bench", "db-press", "sa-db-press"]) upperA3.find((e) => e.id === id).reps = [5, 7];
 
 // ---- Lower A -------------------------------------------------------------
-const lowerAcommon = [
-  ex("leg-press", "Leg press", "2A", 3, 10, 12, { start: 180, inc: 10 }),
-  ex("hip-abduction", "Machine hip abduction", "2B", 2, 12, 15, { start: 50, inc: 5 }),
-  ex("split-squat", "DB split squat", "3A", 3, 8, 8, { start: 20, inc: 5, side: true, note: "Weight is per dumbbell." }),
-  ex("hip-adduction", "Machine hip adduction", "3B", 2, 12, 15, { start: 50, inc: 5 }),
-  ex("back-ext", "45-degree back extension", "4A", 3, 10, 12, { kind: "bw", note: "Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve." }),
-  ex("sl-calf-raise", "Single-leg standing calf raise", "4B", 3, 12, 15, { kind: "bw" }),
-  ex("seated-calf", "Seated calf raise (soleus)", "5A", 3, 12, 15, { start: 45, inc: 5 }),
-  ex("tib-raise", "Tibialis raise", "5B", 2, 15, 20, { kind: "bw" })
+const lowerATail = () => [
+  ex("leg-press", "Leg press", "2", 3, 10, 12, { start: 180, inc: 10 }),
+  ex("split-squat", "DB split squat", "3", 3, 8, 8, { start: 20, inc: 5, side: true, note: "Weight is per dumbbell." }),
+  ex("back-ext", "45-degree back extension", "4", 3, 10, 12, { kind: "bw", note: "Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve." }),
+  ex("sl-calf-raise", "Single-leg standing calf raise", "5", 3, 12, 15, { kind: "bw" }),
+  ex("hip-abduction", "Machine hip abduction", "A1", 2, 12, 15, { start: 50, inc: 5 }),
+  ex("hip-adduction", "Machine hip adduction", "A2", 2, 12, 15, { start: 50, inc: 5 }),
+  ex("seated-calf", "Seated calf raise (soleus)", "B1", 3, 12, 15, { start: 45, inc: 5 }),
+  ex("tib-raise", "Tibialis raise", "B2", 2, 15, 20, { kind: "bw" })
 ];
-const lowerA1 = [ex("goblet-squat", "Goblet squat", "1", 3, 8, 10, { start: 45, inc: 5, note: "Brace hard, stay tall." }), ...clone(lowerAcommon)];
-const lowerA2 = [ex("back-squat", "Barbell back squat (safeties set)", "1", 4, 6, 8, { start: 95, inc: 5, note: "Bar weight total." }), ...clone(lowerAcommon)];
+const lowerA1 = [ex("goblet-squat", "Goblet squat", "1", 3, 8, 10, { start: 45, inc: 5, note: "Brace hard, stay tall." }), ...lowerATail()];
+const lowerA2 = [ex("back-squat", "Barbell back squat (safeties set)", "1", 4, 6, 8, { start: 95, inc: 5, note: "Bar weight total." }), ...lowerATail()];
 const lowerA3 = clone(lowerA2);
 lowerA3[0].reps = [5, 6];
 
 // ---- Upper B -------------------------------------------------------------
-const upperBtail = [
-  ex("incline-curl", "Incline DB curl", "4A", 3, 10, 12, { start: 20, inc: 2.5 }),
-  ex("oh-tri-ext", "Overhead cable triceps extension", "4B", 3, 10, 12, { start: 30, inc: 5 }),
-  ex("rev-pec-deck", "Reverse pec deck", "5A", 3, 12, 15, { start: 40, inc: 5 }),
-  ex("lat-raise", "Lateral raise", "5B", 3, 12, 15, { start: 15, inc: 2.5 })
+const upperBsupers = () => [
+  ex("incline-curl", "Incline DB curl", "A1", 3, 10, 12, { start: 20, inc: 2.5 }),
+  ex("oh-tri-ext", "Overhead cable triceps extension", "A2", 3, 10, 12, { start: 30, inc: 5 }),
+  ex("rev-pec-deck", "Reverse pec deck", "B1", 3, 12, 15, { start: 40, inc: 5 }),
+  ex("lat-raise", "Lateral raise", "B2", 3, 12, 15, { start: 15, inc: 2.5 })
 ];
 const upperB1 = [
   ex("pullup-work", "Pull-up work (negatives, then band-assisted)", "1", 3, 3, 5, { kind: "bw", note: "3-5 negatives with a 4-5 s lowering, then 1-2 sets of band-assisted pull-ups to 1 rep short of failure." }),
-  ex("lat-pulldown", "Neutral-grip lat pulldown", "2A", 3, 8, 12, { start: 100, inc: 5 }),
-  ex("pec-fly", "Cable fly or pec deck", "2B", 2, 12, 15, { start: 30, inc: 5 }),
-  ex("cs-sa-row", "Chest-supported single-arm DB row", "3", 3, 10, 10, { start: 40, inc: 5, side: true, note: "Start with the left." }),
-  ...clone(upperBtail),
-  ex("hammer-curl", "Hammer curl", "6A", 2, 10, 12, { start: 25, inc: 2.5 }),
-  ex("wrist-curl", "Wrist flexion / extension", "6B", 2, 15, 15, { start: 15, inc: 2.5, note: "3-4 s lowering. Elbow protection." })
+  ex("lat-pulldown", "Neutral-grip lat pulldown", "2", 3, 8, 12, { start: 100, inc: 5 }),
+  ex("pec-fly", "Cable fly or pec deck", "3", 2, 12, 15, { start: 30, inc: 5 }),
+  ex("cs-sa-row", "Chest-supported single-arm DB row", "4", 3, 10, 10, { start: 40, inc: 5, side: true, note: "Start with the left." }),
+  ...upperBsupers(),
+  ex("hammer-curl", "Hammer curl", "5", 2, 10, 12, { start: 25, inc: 2.5 }),
+  ex("wrist-curl", "Wrist flexion / extension", "6", 2, 15, 15, { start: 15, inc: 2.5, note: "3-4 s lowering. Elbow protection." })
 ];
 const upperB2 = [
   ex("pullup-work", "Pull-up work (negatives, then band-assisted)", "1", 4, 3, 5, { kind: "bw", note: "Negatives plus band-assisted sets. Add a rep to your best set every 1-2 weeks." }),
-  ex("tbar-row", "Chest-supported T-bar or machine row", "2A", 3, 8, 10, { start: 70, inc: 10 }),
-  ex("pec-fly", "Cable fly or pec deck", "2B", 3, 12, 15, { start: 30, inc: 5 }),
-  ex("lat-pulldown", "Lat pulldown", "3", 2, 10, 12, { start: 100, inc: 5 }),
-  ...clone(upperBtail),
-  ex("hammer-curl", "Hammer curl", "6A", 3, 10, 12, { start: 25, inc: 2.5 }),
-  ex("wrist-curl", "Wrist flexion / extension", "6B", 2, 15, 15, { start: 15, inc: 2.5, note: "3-4 s lowering." })
+  ex("tbar-row", "Chest-supported T-bar or machine row", "2", 3, 8, 10, { start: 70, inc: 10 }),
+  ex("pec-fly", "Cable fly or pec deck", "3", 3, 12, 15, { start: 30, inc: 5 }),
+  ex("lat-pulldown", "Lat pulldown", "4", 2, 10, 12, { start: 100, inc: 5 }),
+  ...upperBsupers(),
+  ex("hammer-curl", "Hammer curl", "5", 3, 10, 12, { start: 25, inc: 2.5 }),
+  ex("wrist-curl", "Wrist flexion / extension", "6", 2, 15, 15, { start: 15, inc: 2.5, note: "3-4 s lowering." })
 ];
 
 // ---- Lower B -------------------------------------------------------------
 const lowerB1 = [
   ex("rdl", "Romanian deadlift", "1", 3, 8, 10, { start: 95, inc: 10, note: "Hips back, neutral spine. Bar weight total." }),
-  ex("hip-thrust", "Hip thrust or glute bridge", "2A", 3, 10, 12, { start: 95, inc: 10 }),
-  ex("leg-curl", "Lying or seated leg curl", "2B", 3, 10, 12, { start: 70, inc: 5, note: "60 s rest." }),
-  ex("step-up", "DB step-up", "3", 3, 8, 8, { start: 20, inc: 5, side: true, note: "Weight is per dumbbell." }),
-  ex("farmer-carry", "Farmer's carry", "4A", 3, 40, 40, { start: 50, inc: 5, kind: "dist", note: "Meters. Weight per hand. Tall posture." }),
-  ex("sa-shrug", "Single-arm DB shrug", "4B", 2, 10, 12, { start: 40, inc: 5, side: true })
+  ex("step-up", "DB step-up", "2", 3, 8, 8, { start: 20, inc: 5, side: true, note: "Weight is per dumbbell." }),
+  ex("hip-thrust", "Hip thrust or glute bridge", "A1", 3, 10, 12, { start: 95, inc: 10 }),
+  ex("leg-curl", "Lying or seated leg curl", "A2", 3, 10, 12, { start: 70, inc: 5 }),
+  ex("farmer-carry", "Farmer's carry", "B1", 3, 40, 40, { start: 50, inc: 5, kind: "dist", note: "Meters. Weight per hand. Tall posture." }),
+  ex("sa-shrug", "Single-arm DB shrug", "B2", 2, 10, 12, { start: 40, inc: 5, side: true })
 ];
 const lowerB2 = [
   ex("trap-dl", "Trap-bar deadlift (higher handles at first)", "1", 4, 5, 6, { start: 135, inc: 10, note: "Total weight on the bar." }),
   ex("rdl", "Romanian deadlift", "2", 2, 8, 10, { start: 95, inc: 10 }),
-  ex("hip-thrust", "Hip thrust", "3A", 3, 10, 12, { start: 95, inc: 10 }),
-  ex("leg-curl", "Leg curl", "3B", 3, 10, 12, { start: 70, inc: 5, note: "60 s rest." }),
-  ex("suitcase-carry", "Suitcase carry", "4A", 3, 30, 30, { start: 40, inc: 5, kind: "dist", side: true, note: "Meters per side. Resist leaning." }),
-  ex("sa-shrug", "Single-arm DB shrug", "4B", 2, 10, 12, { start: 40, inc: 5, side: true })
+  ex("hip-thrust", "Hip thrust", "A1", 3, 10, 12, { start: 95, inc: 10 }),
+  ex("leg-curl", "Leg curl", "A2", 3, 10, 12, { start: 70, inc: 5 }),
+  ex("suitcase-carry", "Suitcase carry", "B1", 3, 30, 30, { start: 40, inc: 5, kind: "dist", side: true, note: "Meters per side. Resist leaning." }),
+  ex("sa-shrug", "Single-arm DB shrug", "B2", 2, 10, 12, { start: 40, inc: 5, side: true })
 ];
 const lowerB3 = clone(lowerB2);
 lowerB3[0].reps = [4, 5];
@@ -227,6 +230,15 @@ const sessions = {
   runSun: { type: "run", name: "5K time trial", focus: "Week 12", runKey: "sun" }
 };
 
+// sanity: at most 2 superset pairs per lift day
+for (const [k, s] of Object.entries(sessions)) {
+  if (s.type !== "lift") continue;
+  for (const [ph, exs] of Object.entries(s.phases)) {
+    const pairs = new Set(exs.filter((e) => /^[A-Z]\d$/.test(e.tag)).map((e) => e.tag[0]));
+    if (pairs.size > 2) throw new Error(`${k} phase ${ph} has ${pairs.size} superset pairs`);
+  }
+}
+
 const day = (label, items, note = "") => ({ label, items, note });
 const schedule = {
   default: [
@@ -250,7 +262,7 @@ const schedule = {
 };
 
 const program = {
-  version: 1,
+  version: PROGRAM_VERSION,
   title: "12-Week Rebuild",
   updated: new Date().toISOString().slice(0, 10),
   goals: "Recomp at ~205-210 lb, rebuild strength safely, 5K at ~9:00/mi, strict pull-ups.",
@@ -262,3 +274,33 @@ const program = {
 
 writeFileSync(process.argv[2], JSON.stringify(program, null, 1));
 console.log("wrote", process.argv[2]);
+
+// ---- optional: refresh the lift tables in the markdown write-up ----------------
+if (process.argv[3]) {
+  const reps = (e) => (e.reps[0] === e.reps[1] ? `${e.reps[0]}` : `${e.reps[0]}-${e.reps[1]}`);
+  const table = (exs) => [
+    "| # | Exercise | Sets x reps | Notes |", "|---|---|---|---|",
+    ...exs.map((e) => `| ${e.tag} | ${e.name} | ${e.sets} x ${reps(e)}${e.kind === "dist" ? " m" : ""}${e.side ? " / side" : ""} | ${e.note} |`)
+  ].join("\n");
+  const block = (title, phase, extra = "") => {
+    let out = `## ${title}\n\n${extra}`;
+    for (const k of ["upperA", "lowerA", "upperB", "lowerB"]) {
+      const s = sessions[k];
+      out += `\n### ${s.name} (${s.focus.toLowerCase()})\nWarm-up: ${s.warmup.join("; ")}.\n\n${table(s.phases[phase])}\n`;
+    }
+    return out + "\n";
+  };
+  const rule = "Straight sets (plain numbers) are done one exercise at a time with full rest. Supersets (A1/A2, B1/B2) alternate the pair with about 60-75 s between exercises. There are at most 2 superset pairs per lift day.\n";
+  const body =
+    block("4. Phase 1: Rebuild and stabilize (weeks 1-4)", 1, rule) +
+    block("5. Phase 2: Build (weeks 5-8)", 2, "Barbell bench is optional on Upper A: if the elbow feels fine, swap the incline press for 2-3 moderate barbell sets of 8-10 (neutral or slightly wider grip). If the elbow complains, drop it.\n") +
+    block("6. Phase 3: Strength and peak (weeks 9-12)", 3, "Heavier main lifts than Phase 2: top sets at RIR 1-2, then 1-2 back-off sets about 10% lighter. Stay on the trap bar for deadlifts. Dips and support holds stay out until the left shoulder and elbow clearly feel fine. An optional curl and pressdown finisher is fine on Upper A, but if you add it, cut the incline press to 2 sets.\n");
+  let md = readFileSync(process.argv[3], "utf8").replace(/\r\n/g, "\n");
+  const a = md.indexOf("## 4. ");
+  const b = md.indexOf("## 7. ");
+  if (a < 0 || b < 0) throw new Error("could not find section markers in markdown");
+  md = md.slice(0, a) + body + md.slice(b);
+  md = md.replace(/- \*\*Rest:\*\*[^\n]*\n/, "- **Rest:** 90-120 s on main lifts. Supersets alternate the pair with 60-75 s between (max 2 pairs per lift day).\n");
+  writeFileSync(process.argv[3], md);
+  console.log("updated", process.argv[3]);
+}
