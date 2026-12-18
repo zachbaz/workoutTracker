@@ -161,3 +161,29 @@ h1, .stitle, .brand { font-family: var(--head-font); text-transform: var(--head-
 :root[data-look="ember"] h1 { font-weight: 700; letter-spacing: .01em; }
 :root[data-look="ember"] .chip, :root[data-look="ember"] .tag { border-radius: 999px; }
 :root[data-look="ember"] .card.day.today { background: linear-gradient(90deg, rgba(255, 138, 61, .16), transparent 60%), var(--surface); }
+
+/* ---------------------------------------------------------------- motion */
+.card, .ex, .step, .hit, .ghost, .primary, .danger, #syncbtn, nav a, .chip, .set, .check, .tag {
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease, opacity .18s ease;
+}
+a.card.day, .step, .hit, .ghost, .primary, .danger, #syncbtn, nav a { cursor: pointer; }
+a.card.day:active, .step:active, .hit:active, .ghost:active, .primary:active, .danger:active, #syncbtn:active { transform: scale(.97); }
+nav a:active { transform: scale(.92); opacity: .8; }
+.check:active { background: var(--surface2); }
+.check input { transition: transform .15s ease; }
+.check input:checked { transform: scale(1.12); }
+#toast { transition: opacity .22s ease, transform .22s ease; }
+details.warm[open] > ul, details[open] > ol { animation: dropIn .22s ease both; }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes enterFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes enterFwd { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes enterBack { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+#app.enter-fade { animation: enterFade .18s ease both; }
+#app.enter-fwd { animation: enterFwd .22s cubic-bezier(.2, .8, .2, 1) both; }
+#app.enter-back { animation: enterBack .22s cubic-bezier(.2, .8, .2, 1) both; }
+.set.ok, .set.mid, .set.miss { animation: pop .25s ease; }
+#app.enter-fwd .card, #app.enter-fade .card { animation: enterFade .3s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  #app, #app *, .set, .check input, details > * { animation: none !important; transition: none !important; }
+}

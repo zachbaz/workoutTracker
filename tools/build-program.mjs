@@ -3,7 +3,7 @@
 // Tags: plain numbers are straight sets. A1/A2, B1/B2 are supersets (alternate the pair). Max 2 pairs per lift day.
 import { writeFileSync, readFileSync } from "node:fs";
 
-const PROGRAM_VERSION = 2;
+const PROGRAM_VERSION = 3;
 
 // ---- helpers -------------------------------------------------------------
 // ex(id, name, tag, sets, lo, hi, opts)
@@ -136,10 +136,15 @@ const coreA = [ck("Dead bug", "10 / side"), ck("Plank", "30-45 s"), ck("Ab wheel
 const coreB = [ck("Pallof press", "10 / side"), ck("Side plank", "30 s / side"), ck("Bird dog", "8 / side")];
 const coreC = [ck("Hanging knee raise", "8-12"), ck("Hollow-body hold", "20-30 s"), ck("Suitcase carry", "30 m / side")];
 const stretch = [
-  ck("Hip flexors"), ck("Hamstrings"), ck("Glutes"),
-  ck("Thoracic spine (open books)"), ck("Hip rotation (90/90)"), ck("Lats"),
-  ck("Chest and front delts"), ck("Forearm flexors and extensors", "golf elbow area"),
-  ck("Left shoulder extra", "gentle, no pinching")
+  ck("Hip flexors", "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side"),
+  ck("Hamstrings", "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side"),
+  ck("Glutes", "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side"),
+  ck("Thoracic spine (open books)", "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side"),
+  ck("Hip rotation (90/90)", "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side"),
+  ck("Lats", "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s"),
+  ck("Chest and front delts", "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side"),
+  ck("Forearm flexors and extensors", "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each. Golf elbow area"),
+  ck("Left shoulder extra", "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s")
 ];
 const home = [
   ck("Pull-ups (grease the groove)", "4-6 single strict pull-ups spread through the day, never to failure"),

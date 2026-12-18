@@ -1,4 +1,4 @@
-# Rebuild Tracker
+# Zach Lifting
 
 A phone-friendly workout log for a 12-week lifting, running, golf-mobility and calisthenics program. It runs as a web app (PWA) hosted on GitHub Pages, works offline, and syncs your logs to a separate private repo.
 
@@ -37,3 +37,21 @@ Tap **Sync** in the app. It pulls any logs from the data repo, pushes your new l
 ## Pages
 
 Settings > Pages > Build and deployment: Deploy from a branch, `main`, folder `/docs`.
+
+## Tests and the main branch
+
+`main` is protected: changes go in on a branch, open a pull request, and the **Tests** check has to pass before merging. Merging to `main` deploys to GitHub Pages, so nothing untested reaches the phone.
+
+```
+npm ci
+npx playwright install chromium   # once; locally an installed Chrome is used automatically
+npm test                          # unit tests, then browser tests
+npm run test:unit                 # plan data, generator, plan validator (fast)
+npm run test:e2e                  # the real app in a browser with GitHub mocked
+npm run serve                     # preview docs/ at http://127.0.0.1:4173
+```
+
+- `tests/unit/` checks `docs/program.json` (12 weeks, at most 2 supersets a day, safe exercise list, stretch suggestions, and that it matches what `tools/build-program.mjs` generates) and every rule in `tools/validate-plan.mjs`.
+- `tests/e2e/` drives the app in a phone-sized browser: navigation, logging, weight suggestions, plan updates, settings and looks, sync, the Update button, and offline use. GitHub is faked, so no token or network is needed.
+- Add a test with every new feature or bug fix. If you change the plan, regenerate `docs/program.json` and bump `PROGRAM_VERSION`; the generator test fails otherwise.
+
