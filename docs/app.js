@@ -521,7 +521,7 @@
 
   async function gh(path, opts = {}, repo = state.settings.dataRepo) {
     const { token } = state.settings;
-    const r = await fetch(`https://api.github.com/repos/${repo}${path}`, Object.assign({}, opts, {
+    const r = await fetch(`https://api.github.com/repos/${repo}${path}`, Object.assign({ cache: 'no-store' }, opts, {
       headers: Object.assign({ Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {})
     }));
     if (r.status === 401) throw new Error('GitHub rejected the token (401). Check it in Settings.');
