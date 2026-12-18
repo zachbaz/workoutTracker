@@ -527,10 +527,17 @@
     if (r.status === 401) throw new Error('GitHub rejected the token (401). Check it in Settings.');
     return r;
   }
+  async function apiError(r, what, repo = state.settings.dataRepo) {
+    let m = '';
+    try { m = (await r.json()).message || ''; } catch (e) { /* no body */ }
+    if (r.status === 404) return new Error(`GitHub 404 ${what}. The token cannot see "${repo}". Check the repo name in Settings, and that the token was given access to that repo with Contents: Read and write.`);
+    if (r.status === 403) return new Error(`GitHub 403 ${what}: ${m || 'no permission'}. Set the token's Contents permission to Read and write.`);
+    return new Error(`GitHub ${r.status} ${what}${m ? `: ${m}` : ''}`);
+  }
   async function getFile(path, repo) {
     const r = await gh(`/contents/${path}?ref=${encodeURIComponent(state.settings.branch)}`, {}, repo);
     if (r.status === 404) return null;
-    if (!r.ok) throw new Error(`GitHub error ${r.status} reading ${path}`);
+    if (!r.ok) throw await apiError(r, `reading ${path}`, repo);
     return r.json();
   }
   async function putFile(path, content, sha, message) {
@@ -541,7 +548,7 @@
       const cur = await getFile(path);
       if (cur) { body.sha = cur.sha; r = await gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify(body) }); }
     }
-    if (!r.ok) throw new Error(`GitHub error ${r.status} writing ${path}`);
+    if (!r.ok) throw await apiError(r, `writing ${path}`);
     return (await r.json()).content.sha;
   }
 
@@ -575,9 +582,14 @@
     ui.busy = true; document.getElementById('syncbtn').classList.add('spin'); say('Syncing...');
     try {
       let pulled = 0; let pushed = 0;
+      // 0. make sure the token can actually see and write the data repo (a bad token/repo shows up as 404)
+      const rr = await gh('');
+      if (!rr.ok) throw await apiError(rr, 'opening the data repo');
+      const info = await rr.json();
+      if (info.permissions && info.permissions.push === false) throw new Error('The token is read-only on the data repo. Set Contents to Read and write.');
       // 1. pull remote logs
       const dirR = await gh(`/contents/data/logs?ref=${encodeURIComponent(s.branch)}`);
-      const remote = dirR.status === 404 ? [] : dirR.ok ? await dirR.json() : (() => { throw new Error(`GitHub error ${dirR.status} listing logs`); })();
+      const remote = dirR.status === 404 ? [] : dirR.ok ? await dirR.json() : (() => { throw new Error(`GitHub ${dirR.status} listing logs`); })();
       const remoteSha = {};
       for (const f of remote) {
         if (!f.name.endsWith('.json')) continue;
