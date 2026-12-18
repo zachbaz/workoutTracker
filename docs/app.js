@@ -223,7 +223,7 @@
       : '<div class="small muted">Nothing yet. After a few logged workouts, tap Update future workouts.</div>';
     return `<div class="card pad"><div class="stitle">Plan updates</div>${upd}
       <div class="pad0"><button class="primary" id="u-run" type="button">Update future workouts</button></div>
-      <div class="btnrow"><button class="hit" id="u-check" type="button">Check status</button><button class="hit" id="u-undo" type="button">Undo last update</button></div>
+      <div class="btnrow"><button class="ghost" id="u-check" type="button">Check status</button><button class="ghost" id="u-undo" type="button">Undo last update</button></div>
       <div class="small" id="umsg">${esc(a ? a.msg || '' : '')}</div></div>`;
   }
 
@@ -730,21 +730,24 @@
   }
   async function checkWorkflow() {
     const a = state.action;
-    if (!a) { actionMsg('Nothing has been started from this phone yet.'); return; }
+    const stamp = () => ' (checked ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ')';
+    const say = (m) => actionMsg(m + stamp());
+    if (!a) { say('Nothing has been started from this phone yet.'); return; }
+    const el0 = document.getElementById('umsg'); if (el0) el0.textContent = 'Checking...';
     try {
       const r = await gh(`/actions/workflows/${a.wf}/runs?per_page=1&branch=${encodeURIComponent(state.settings.branch)}`);
       if (!r.ok) throw await apiError(r, 'checking the job');
       const run = ((await r.json()).workflow_runs || [])[0];
-      if (!run || new Date(run.created_at) < new Date(a.at) - 120000) { actionMsg('Waiting for the job to start. Check again in a moment.'); return; }
-      if (run.status !== 'completed') { actionMsg(`Running (${run.status}). Check again in a minute.`); return; }
+      if (!run || new Date(run.created_at) < new Date(a.at) - 120000) { say('Waiting for the job to start. Check again in a moment.'); return; }
+      if (run.status !== 'completed') { say(`Running (${run.status}). Check again in a minute.`); return; }
       if (run.conclusion === 'success') {
         if (!a.done) { a.done = true; save(); await doSync(); }
-        actionMsg('Finished. The new plan is loaded. Check the Week tab.');
+        say('Finished. The new plan is loaded. Check the Week tab.');
       } else {
-        a.done = true; actionMsg(`The job ended with "${run.conclusion}". Nothing was changed. Details: ${run.html_url}`);
+        a.done = true; say(`The job ended with "${run.conclusion}". Nothing was changed. Details: ${run.html_url}`);
       }
     } catch (e) {
-      toast(e.message);
+      { const m = e.message || 'Could not check.'; const el = document.getElementById('umsg'); if (el) el.textContent = m + stamp(); toast(m); }
     }
   }
 
