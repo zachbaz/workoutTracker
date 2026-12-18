@@ -52,6 +52,9 @@
     return s;
   }
   let state = loadState();
+  const LOOKS = { classic: 'Classic', iron: 'Iron', clean: 'Clean', ember: 'Ember' };
+  const applyLook = () => { const l = state.settings.look; if (l && l !== 'classic') document.documentElement.dataset.look = l; else delete document.documentElement.dataset.look; };
+  applyLook();
   const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } };
   const P = () => state.program;
   const ui = { week: null, busy: false };
@@ -391,6 +394,7 @@
     const n = unsynced().length;
     return `<h1>Settings</h1>
       <div class="card pad form">
+        <label>Look<select id="s-look">${Object.entries(LOOKS).map(([k, v]) => `<option value="${k}" ${(s.look || 'classic') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
         <label>Program start (day 1 = Upper A)<input id="s-start" type="date" value="${esc(s.startDate)}"></label>
         <label>App repo, public (owner/name)<input id="s-repo" value="${esc(s.repo)}" autocapitalize="off" autocomplete="off" placeholder="owner/workoutTracker"></label>
         <label>Data repo, private (owner/name)<input id="s-data" value="${esc(s.dataRepo)}" autocapitalize="off" autocomplete="off" placeholder="owner/workoutTracker-data"></label>
@@ -467,6 +471,7 @@
 
   app.addEventListener('change', (ev) => {
     const t = ev.target;
+    if (t.id === 's-look') { state.settings.look = t.value; applyLook(); save(); return; }
     if (t.matches('.check input')) {
       const c = ctx(); const log = ensureLog(c.date, c.key);
       const i = Number(t.closest('.check').dataset.i);
@@ -504,6 +509,7 @@
     } else if (t.id === 's-save') {
       const g = (id) => document.getElementById(id).value.trim();
       state.settings.startDate = g('s-start') || state.settings.startDate;
+      state.settings.look = g('s-look') || 'classic'; applyLook();
       state.settings.repo = g('s-repo'); state.settings.dataRepo = g('s-data'); state.settings.branch = g('s-branch') || 'main'; state.settings.token = g('s-token');
       save(); toast('Settings saved.');
     } else if (t.id === 's-sync') {
