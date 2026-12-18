@@ -1,6 +1,6 @@
 {
-  "name": "Rebuild Tracker",
-  "short_name": "Rebuild",
+  "name": "Zach Lifting",
+  "short_name": "Zach Lifting",
   "description": "12-week lifting, running and mobility log with GitHub sync.",
   "start_url": "./",
   "scope": "./",

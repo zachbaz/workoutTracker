@@ -57,7 +57,7 @@
   applyLook();
   const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } };
   const P = () => state.program;
-  const ui = { week: null, busy: false };
+  const ui = { week: null, busy: false, depth: null };
 
   // -------------------------------------------------------------- program
   const weekInfo = (n) => P().weeks[Math.min(12, Math.max(1, n)) - 1];
@@ -188,7 +188,15 @@
   function render(html, keepScroll) {
     const y = window.scrollY;
     app.innerHTML = html;
-    if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+    if (keepScroll) { window.scrollTo(0, y); return; }
+    window.scrollTo(0, 0);
+    // Slide in from the right when going deeper, from the left when going back, fade when switching tabs.
+    const depth = (location.hash.replace(/^#\/?/, '').split('/')[0] === 's') ? 2 : (/^#\/(day)\//.test(location.hash) ? 1 : 0);
+    const dir = ui.depth == null || depth === ui.depth ? 'fade' : depth > ui.depth ? 'fwd' : 'back';
+    ui.depth = depth;
+    app.classList.remove('enter-fade', 'enter-fwd', 'enter-back');
+    void app.offsetWidth;
+    app.classList.add(`enter-${dir}`);
   }
   function setNav(name) {
     document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === name));
@@ -313,7 +321,7 @@
         ? `<div class="ss"><div class="sslabel">Superset: alternate these</div>${body}</div>`
         : body;
     }).join('');
-    const warm = (s.warmup || []).length ? `<details class="warm"><summary>Warm-up</summary><ul>${s.warmup.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
+    const warm = (s.warmup || []).length ? `<details class="warm" open><summary>Warm-up</summary><ul>${s.warmup.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
     return `${back(`#/day/${date}`, dowOf(date))}
       <h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)} &middot; Week ${info.week}${w.deload ? ' (deload)' : ''}</div>${s.updateNote ? `<div class="note">Plan update: ${esc(s.updateNote)}</div>` : ''}${warm}
       ${html}${sessionFooter(log)}`;
@@ -482,6 +490,7 @@
   });
 
   app.addEventListener('click', async (ev) => {
+    if (ev.target.closest('.hit, .primary, .check') && navigator.vibrate) navigator.vibrate(8);
     const t = ev.target.closest('button');
     if (!t) return;
     const c = ctx();
@@ -634,8 +643,7 @@
   async function doSync() {
     if (ui.busy) return false;
     const s = state.settings;
-    const msg = document.getElementById('syncmsg');
-    const say = (m) => { if (msg) msg.textContent = m; };
+    const say = (m) => { const msg = document.getElementById('syncmsg'); if (msg) msg.textContent = m; }; // look it up each time: route() re-renders the page
     if (!s.dataRepo || !s.token) { toast('Add your data repo and token in Settings first.'); location.hash = '#/settings'; return false; }
     ui.busy = true; document.getElementById('syncbtn').classList.add('spin'); say('Syncing...');
     try {
