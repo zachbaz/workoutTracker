@@ -1,0 +1,2686 @@
+{
+ "version": 1,
+ "title": "12-Week Rebuild",
+ "updated": "2026-12-18",
+ "goals": "Recomp at ~205-210 lb, rebuild strength safely, 5K at ~9:00/mi, strict pull-ups.",
+ "weeks": [
+  {
+   "n": 1,
+   "phase": 1,
+   "rir": "3",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 2,
+   "phase": 1,
+   "rir": "2-3",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 3,
+   "phase": 1,
+   "rir": "2",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 4,
+   "phase": 1,
+   "rir": "4",
+   "deload": true,
+   "test": false
+  },
+  {
+   "n": 5,
+   "phase": 2,
+   "rir": "3",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 6,
+   "phase": 2,
+   "rir": "2",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 7,
+   "phase": 2,
+   "rir": "1-2",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 8,
+   "phase": 2,
+   "rir": "4",
+   "deload": true,
+   "test": false
+  },
+  {
+   "n": 9,
+   "phase": 3,
+   "rir": "2",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 10,
+   "phase": 3,
+   "rir": "1-2",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 11,
+   "phase": 3,
+   "rir": "1",
+   "deload": false,
+   "test": false
+  },
+  {
+   "n": 12,
+   "phase": 3,
+   "rir": "test",
+   "deload": false,
+   "test": true
+  }
+ ],
+ "sessions": {
+  "upperA": {
+   "type": "lift",
+   "name": "Upper A",
+   "focus": "Push + shoulders",
+   "warmup": [
+    "5 min easy cardio",
+    "Band or cable external rotation 2 x 12-15 / side",
+    "Push-up plus 2 x 10",
+    "Ramp-up sets on the first lift"
+   ],
+   "phases": {
+    "1": [
+     {
+      "id": "db-bench",
+      "name": "Flat DB bench press",
+      "tag": "1A",
+      "sets": 3,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 45,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Weight is per dumbbell. Neutral or slight wrist angle."
+     },
+     {
+      "id": "sa-cable-row",
+      "name": "Single-arm cable row",
+      "tag": "1B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     },
+     {
+      "id": "sa-db-press",
+      "name": "Single-arm seated DB shoulder press",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Left side first, match reps on the right."
+     },
+     {
+      "id": "face-pull",
+      "name": "Face pull",
+      "tag": "2B",
+      "sets": 3,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "lat-raise",
+      "name": "Lateral raise (DB or cable)",
+      "tag": "3A",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": "Strict form, light."
+     },
+     {
+      "id": "rope-pressdown",
+      "name": "Triceps rope pressdown",
+      "tag": "3B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "pushups",
+      "name": "Push-ups",
+      "tag": "4",
+      "sets": 2,
+      "reps": [
+       10,
+       15
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Stop with 2 reps in reserve."
+     }
+    ],
+    "2": [
+     {
+      "id": "db-bench",
+      "name": "Flat DB bench press",
+      "tag": "A1",
+      "sets": 4,
+      "reps": [
+       6,
+       8
+      ],
+      "start": 45,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Weight is per dumbbell. Stay on DBs."
+     },
+     {
+      "id": "sa-cable-row",
+      "name": "Single-arm cable row",
+      "tag": "A2",
+      "sets": 4,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     },
+     {
+      "id": "db-press",
+      "name": "DB shoulder press",
+      "tag": "B1",
+      "sets": 2,
+      "reps": [
+       6,
+       8
+      ],
+      "start": 35,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Two-arm sets."
+     },
+     {
+      "id": "sa-db-press",
+      "name": "Single-arm DB shoulder press",
+      "tag": "B1",
+      "sets": 2,
+      "reps": [
+       6,
+       8
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Left first."
+     },
+     {
+      "id": "face-pull",
+      "name": "Face pull",
+      "tag": "B2",
+      "sets": 3,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "incline-press",
+      "name": "Incline DB press",
+      "tag": "C1",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine."
+     },
+     {
+      "id": "lat-raise",
+      "name": "Lateral raise",
+      "tag": "C2",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "rope-pressdown",
+      "name": "Triceps rope pressdown",
+      "tag": "D1",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "cable-ext-rot",
+      "name": "Cable external rotation",
+      "tag": "D2",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 10,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     }
+    ],
+    "3": [
+     {
+      "id": "db-bench",
+      "name": "Flat DB bench press",
+      "tag": "A1",
+      "sets": 4,
+      "reps": [
+       5,
+       7
+      ],
+      "start": 45,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Weight is per dumbbell. Stay on DBs."
+     },
+     {
+      "id": "sa-cable-row",
+      "name": "Single-arm cable row",
+      "tag": "A2",
+      "sets": 4,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     },
+     {
+      "id": "db-press",
+      "name": "DB shoulder press",
+      "tag": "B1",
+      "sets": 2,
+      "reps": [
+       5,
+       7
+      ],
+      "start": 35,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Two-arm sets."
+     },
+     {
+      "id": "sa-db-press",
+      "name": "Single-arm DB shoulder press",
+      "tag": "B1",
+      "sets": 2,
+      "reps": [
+       5,
+       7
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Left first."
+     },
+     {
+      "id": "face-pull",
+      "name": "Face pull",
+      "tag": "B2",
+      "sets": 3,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "incline-press",
+      "name": "Incline DB press",
+      "tag": "C1",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Optional swap: 2-3 moderate barbell sets of 8-10 if the elbow feels fine."
+     },
+     {
+      "id": "lat-raise",
+      "name": "Lateral raise",
+      "tag": "C2",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "rope-pressdown",
+      "name": "Triceps rope pressdown",
+      "tag": "D1",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "cable-ext-rot",
+      "name": "Cable external rotation",
+      "tag": "D2",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 10,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     }
+    ]
+   }
+  },
+  "lowerA": {
+   "type": "lift",
+   "name": "Lower A",
+   "focus": "Squat pattern + stability",
+   "warmup": [
+    "5 min easy cardio",
+    "Bodyweight squats, hip openers",
+    "Ramp-up sets on the first lift"
+   ],
+   "phases": {
+    "1": [
+     {
+      "id": "goblet-squat",
+      "name": "Goblet squat",
+      "tag": "1",
+      "sets": 3,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 45,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Brace hard, stay tall."
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg press",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 180,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Machine hip abduction",
+      "tag": "2B",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "split-squat",
+      "name": "DB split squat",
+      "tag": "3A",
+      "sets": 3,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 20,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Weight is per dumbbell."
+     },
+     {
+      "id": "hip-adduction",
+      "name": "Machine hip adduction",
+      "tag": "3B",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "back-ext",
+      "name": "45-degree back extension",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve."
+     },
+     {
+      "id": "sl-calf-raise",
+      "name": "Single-leg standing calf raise",
+      "tag": "4B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "seated-calf",
+      "name": "Seated calf raise (soleus)",
+      "tag": "5A",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 45,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "tib-raise",
+      "name": "Tibialis raise",
+      "tag": "5B",
+      "sets": 2,
+      "reps": [
+       15,
+       20
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "id": "back-squat",
+      "name": "Barbell back squat (safeties set)",
+      "tag": "1",
+      "sets": 4,
+      "reps": [
+       6,
+       8
+      ],
+      "start": 95,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Bar weight total."
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg press",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 180,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Machine hip abduction",
+      "tag": "2B",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "split-squat",
+      "name": "DB split squat",
+      "tag": "3A",
+      "sets": 3,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 20,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Weight is per dumbbell."
+     },
+     {
+      "id": "hip-adduction",
+      "name": "Machine hip adduction",
+      "tag": "3B",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "back-ext",
+      "name": "45-degree back extension",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve."
+     },
+     {
+      "id": "sl-calf-raise",
+      "name": "Single-leg standing calf raise",
+      "tag": "4B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "seated-calf",
+      "name": "Seated calf raise (soleus)",
+      "tag": "5A",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 45,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "tib-raise",
+      "name": "Tibialis raise",
+      "tag": "5B",
+      "sets": 2,
+      "reps": [
+       15,
+       20
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": ""
+     }
+    ],
+    "3": [
+     {
+      "id": "back-squat",
+      "name": "Barbell back squat (safeties set)",
+      "tag": "1",
+      "sets": 4,
+      "reps": [
+       5,
+       6
+      ],
+      "start": 95,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Bar weight total."
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg press",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 180,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Machine hip abduction",
+      "tag": "2B",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "split-squat",
+      "name": "DB split squat",
+      "tag": "3A",
+      "sets": 3,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 20,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Weight is per dumbbell."
+     },
+     {
+      "id": "hip-adduction",
+      "name": "Machine hip adduction",
+      "tag": "3B",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "back-ext",
+      "name": "45-degree back extension",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Bodyweight or light. 1-2 s pause at the top. Stop with 3+ reps in reserve."
+     },
+     {
+      "id": "sl-calf-raise",
+      "name": "Single-leg standing calf raise",
+      "tag": "4B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "seated-calf",
+      "name": "Seated calf raise (soleus)",
+      "tag": "5A",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 45,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "tib-raise",
+      "name": "Tibialis raise",
+      "tag": "5B",
+      "sets": 2,
+      "reps": [
+       15,
+       20
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": ""
+     }
+    ]
+   }
+  },
+  "upperB": {
+   "type": "lift",
+   "name": "Upper B",
+   "focus": "Pull + arms",
+   "warmup": [
+    "5 min easy cardio",
+    "Band or cable external rotation 2 x 12-15 / side",
+    "Scapular pull-ups x 8"
+   ],
+   "phases": {
+    "1": [
+     {
+      "id": "pullup-work",
+      "name": "Pull-up work (negatives, then band-assisted)",
+      "tag": "1",
+      "sets": 3,
+      "reps": [
+       3,
+       5
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "3-5 negatives with a 4-5 s lowering, then 1-2 sets of band-assisted pull-ups to 1 rep short of failure."
+     },
+     {
+      "id": "lat-pulldown",
+      "name": "Neutral-grip lat pulldown",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       8,
+       12
+      ],
+      "start": 100,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "pec-fly",
+      "name": "Cable fly or pec deck",
+      "tag": "2B",
+      "sets": 2,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "cs-sa-row",
+      "name": "Chest-supported single-arm DB row",
+      "tag": "3",
+      "sets": 3,
+      "reps": [
+       10,
+       10
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Start with the left."
+     },
+     {
+      "id": "incline-curl",
+      "name": "Incline DB curl",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 20,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "oh-tri-ext",
+      "name": "Overhead cable triceps extension",
+      "tag": "4B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "rev-pec-deck",
+      "name": "Reverse pec deck",
+      "tag": "5A",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "lat-raise",
+      "name": "Lateral raise",
+      "tag": "5B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hammer-curl",
+      "name": "Hammer curl",
+      "tag": "6A",
+      "sets": 2,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 25,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "wrist-curl",
+      "name": "Wrist flexion / extension",
+      "tag": "6B",
+      "sets": 2,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": "3-4 s lowering. Elbow protection."
+     }
+    ],
+    "2": [
+     {
+      "id": "pullup-work",
+      "name": "Pull-up work (negatives, then band-assisted)",
+      "tag": "1",
+      "sets": 4,
+      "reps": [
+       3,
+       5
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Negatives plus band-assisted sets. Add a rep to your best set every 1-2 weeks."
+     },
+     {
+      "id": "tbar-row",
+      "name": "Chest-supported T-bar or machine row",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 70,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "pec-fly",
+      "name": "Cable fly or pec deck",
+      "tag": "2B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown",
+      "tag": "3",
+      "sets": 2,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 100,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "incline-curl",
+      "name": "Incline DB curl",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 20,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "oh-tri-ext",
+      "name": "Overhead cable triceps extension",
+      "tag": "4B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "rev-pec-deck",
+      "name": "Reverse pec deck",
+      "tag": "5A",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "lat-raise",
+      "name": "Lateral raise",
+      "tag": "5B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hammer-curl",
+      "name": "Hammer curl",
+      "tag": "6A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 25,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "wrist-curl",
+      "name": "Wrist flexion / extension",
+      "tag": "6B",
+      "sets": 2,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": "3-4 s lowering."
+     }
+    ],
+    "3": [
+     {
+      "id": "pullup-work",
+      "name": "Pull-up work (negatives, then band-assisted)",
+      "tag": "1",
+      "sets": 4,
+      "reps": [
+       3,
+       5
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Negatives plus band-assisted sets. Add a rep to your best set every 1-2 weeks."
+     },
+     {
+      "id": "tbar-row",
+      "name": "Chest-supported T-bar or machine row",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 70,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "pec-fly",
+      "name": "Cable fly or pec deck",
+      "tag": "2B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown",
+      "tag": "3",
+      "sets": 2,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 100,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "incline-curl",
+      "name": "Incline DB curl",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 20,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "oh-tri-ext",
+      "name": "Overhead cable triceps extension",
+      "tag": "4B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 30,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "rev-pec-deck",
+      "name": "Reverse pec deck",
+      "tag": "5A",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "lat-raise",
+      "name": "Lateral raise",
+      "tag": "5B",
+      "sets": 3,
+      "reps": [
+       12,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hammer-curl",
+      "name": "Hammer curl",
+      "tag": "6A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 25,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "wrist-curl",
+      "name": "Wrist flexion / extension",
+      "tag": "6B",
+      "sets": 2,
+      "reps": [
+       15,
+       15
+      ],
+      "start": 15,
+      "inc": 2.5,
+      "kind": "weight",
+      "side": false,
+      "note": "3-4 s lowering."
+     }
+    ]
+   }
+  },
+  "lowerB": {
+   "type": "lift",
+   "name": "Lower B",
+   "focus": "Hinge + posterior chain",
+   "warmup": [
+    "5 min easy cardio",
+    "Bodyweight hip hinges, glute bridges",
+    "Ramp-up sets on the first lift"
+   ],
+   "phases": {
+    "1": [
+     {
+      "id": "rdl",
+      "name": "Romanian deadlift",
+      "tag": "1",
+      "sets": 3,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 95,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": "Hips back, neutral spine. Bar weight total."
+     },
+     {
+      "id": "hip-thrust",
+      "name": "Hip thrust or glute bridge",
+      "tag": "2A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 95,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "leg-curl",
+      "name": "Lying or seated leg curl",
+      "tag": "2B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 70,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "60 s rest."
+     },
+     {
+      "id": "step-up",
+      "name": "DB step-up",
+      "tag": "3",
+      "sets": 3,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 20,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": "Weight is per dumbbell."
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer's carry",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       40,
+       40
+      ],
+      "start": 50,
+      "inc": 5,
+      "kind": "dist",
+      "side": false,
+      "note": "Meters. Weight per hand. Tall posture."
+     },
+     {
+      "id": "sa-shrug",
+      "name": "Single-arm DB shrug",
+      "tag": "4B",
+      "sets": 2,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     }
+    ],
+    "2": [
+     {
+      "id": "trap-dl",
+      "name": "Trap-bar deadlift (higher handles at first)",
+      "tag": "1",
+      "sets": 4,
+      "reps": [
+       5,
+       6
+      ],
+      "start": 135,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": "Total weight on the bar."
+     },
+     {
+      "id": "rdl",
+      "name": "Romanian deadlift",
+      "tag": "2",
+      "sets": 2,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 95,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-thrust",
+      "name": "Hip thrust",
+      "tag": "3A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 95,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "leg-curl",
+      "name": "Leg curl",
+      "tag": "3B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 70,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "60 s rest."
+     },
+     {
+      "id": "suitcase-carry",
+      "name": "Suitcase carry",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       30,
+       30
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "dist",
+      "side": true,
+      "note": "Meters per side. Resist leaning."
+     },
+     {
+      "id": "sa-shrug",
+      "name": "Single-arm DB shrug",
+      "tag": "4B",
+      "sets": 2,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     }
+    ],
+    "3": [
+     {
+      "id": "trap-dl",
+      "name": "Trap-bar deadlift (higher handles at first)",
+      "tag": "1",
+      "sets": 4,
+      "reps": [
+       4,
+       5
+      ],
+      "start": 135,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": "Total weight on the bar."
+     },
+     {
+      "id": "rdl",
+      "name": "Romanian deadlift",
+      "tag": "2",
+      "sets": 2,
+      "reps": [
+       8,
+       10
+      ],
+      "start": 95,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "hip-thrust",
+      "name": "Hip thrust",
+      "tag": "3A",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 95,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": ""
+     },
+     {
+      "id": "leg-curl",
+      "name": "Leg curl",
+      "tag": "3B",
+      "sets": 3,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 70,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "60 s rest."
+     },
+     {
+      "id": "suitcase-carry",
+      "name": "Suitcase carry",
+      "tag": "4A",
+      "sets": 3,
+      "reps": [
+       30,
+       30
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "dist",
+      "side": true,
+      "note": "Meters per side. Resist leaning."
+     },
+     {
+      "id": "sa-shrug",
+      "name": "Single-arm DB shrug",
+      "tag": "4B",
+      "sets": 2,
+      "reps": [
+       10,
+       12
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": true,
+      "note": ""
+     }
+    ]
+   }
+  },
+  "testUpper": {
+   "type": "lift",
+   "name": "Test: Upper",
+   "focus": "Rep-max test",
+   "warmup": [
+    "5 min easy cardio",
+    "Ramp up in 3-4 sets, then one hard set"
+   ],
+   "phases": {
+    "1": [
+     {
+      "id": "db-bench",
+      "name": "DB bench press, top set of 8",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 55,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 60s, stretch 65s. Ramp up first, then one hard set."
+     },
+     {
+      "id": "db-press",
+      "name": "DB shoulder press, top set of 8",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 45s, stretch 50s."
+     }
+    ],
+    "2": [
+     {
+      "id": "db-bench",
+      "name": "DB bench press, top set of 8",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 55,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 60s, stretch 65s. Ramp up first, then one hard set."
+     },
+     {
+      "id": "db-press",
+      "name": "DB shoulder press, top set of 8",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 45s, stretch 50s."
+     }
+    ],
+    "3": [
+     {
+      "id": "db-bench",
+      "name": "DB bench press, top set of 8",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 55,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 60s, stretch 65s. Ramp up first, then one hard set."
+     },
+     {
+      "id": "db-press",
+      "name": "DB shoulder press, top set of 8",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       8,
+       8
+      ],
+      "start": 40,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 45s, stretch 50s."
+     }
+    ]
+   }
+  },
+  "testLower": {
+   "type": "lift",
+   "name": "Test: Lower",
+   "focus": "Rep-max test",
+   "warmup": [
+    "5 min easy cardio",
+    "Ramp up in 3-4 sets, then one hard set"
+   ],
+   "phases": {
+    "1": [
+     {
+      "id": "back-squat",
+      "name": "Back squat, 5 reps",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       5,
+       5
+      ],
+      "start": 135,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 155, stretch 165. Safeties set."
+     },
+     {
+      "id": "trap-dl",
+      "name": "Trap-bar deadlift, 5 reps",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       5,
+       5
+      ],
+      "start": 165,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 185, stretch 205."
+     }
+    ],
+    "2": [
+     {
+      "id": "back-squat",
+      "name": "Back squat, 5 reps",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       5,
+       5
+      ],
+      "start": 135,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 155, stretch 165. Safeties set."
+     },
+     {
+      "id": "trap-dl",
+      "name": "Trap-bar deadlift, 5 reps",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       5,
+       5
+      ],
+      "start": 165,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 185, stretch 205."
+     }
+    ],
+    "3": [
+     {
+      "id": "back-squat",
+      "name": "Back squat, 5 reps",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       5,
+       5
+      ],
+      "start": 135,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 155, stretch 165. Safeties set."
+     },
+     {
+      "id": "trap-dl",
+      "name": "Trap-bar deadlift, 5 reps",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       5,
+       5
+      ],
+      "start": 165,
+      "inc": 10,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 185, stretch 205."
+     }
+    ]
+   }
+  },
+  "testPull": {
+   "type": "lift",
+   "name": "Test: Pull",
+   "focus": "Rep-max test",
+   "warmup": [
+    "5 min easy cardio",
+    "Scapular pull-ups x 8, ramp up"
+   ],
+   "phases": {
+    "1": [
+     {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown, 10 reps",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       10,
+       10
+      ],
+      "start": 120,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 130."
+     },
+     {
+      "id": "pullup-max",
+      "name": "Strict pull-ups, max reps",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       4,
+       5
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Target 4, stretch 5. One max set."
+     }
+    ],
+    "2": [
+     {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown, 10 reps",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       10,
+       10
+      ],
+      "start": 120,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 130."
+     },
+     {
+      "id": "pullup-max",
+      "name": "Strict pull-ups, max reps",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       4,
+       5
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Target 4, stretch 5. One max set."
+     }
+    ],
+    "3": [
+     {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown, 10 reps",
+      "tag": "1",
+      "sets": 1,
+      "reps": [
+       10,
+       10
+      ],
+      "start": 120,
+      "inc": 5,
+      "kind": "weight",
+      "side": false,
+      "note": "Target 130."
+     },
+     {
+      "id": "pullup-max",
+      "name": "Strict pull-ups, max reps",
+      "tag": "2",
+      "sets": 1,
+      "reps": [
+       4,
+       5
+      ],
+      "start": 0,
+      "inc": 5,
+      "kind": "bw",
+      "side": false,
+      "note": "Target 4, stretch 5. One max set."
+     }
+    ]
+   }
+  },
+  "golf": {
+   "type": "checklist",
+   "name": "Golf block",
+   "focus": "Rotation from your upper back and hips, not your lower back",
+   "phases": {
+    "1": [
+     {
+      "name": "Half-kneeling Pallof press",
+      "detail": "3 x 10 / side, 2 s pause"
+     },
+     {
+      "name": "Half-kneeling cable chop (high to low)",
+      "detail": "2 x 10 / side, light and slow"
+     },
+     {
+      "name": "Open-book thoracic rotation",
+      "detail": "2 x 8 / side"
+     },
+     {
+      "name": "90/90 hip switches",
+      "detail": "2 x 8 / side"
+     }
+    ],
+    "2": [
+     {
+      "name": "Medicine ball rotational throw to wall (6-10 lb)",
+      "detail": "3 x 5 / side, hips lead, reset between reps"
+     },
+     {
+      "name": "Cable low-to-high chop or landmine rotation",
+      "detail": "3 x 8 / side, light"
+     },
+     {
+      "name": "Pallof press with walk-out",
+      "detail": "2 x 8 / side"
+     },
+     {
+      "name": "Open-book rotations + 90/90 hip switches",
+      "detail": "2 x 8 / side"
+     }
+    ],
+    "3": [
+     {
+      "name": "Medicine ball rotational throw to wall (6-10 lb)",
+      "detail": "3 x 5 / side, hips lead, reset between reps"
+     },
+     {
+      "name": "Cable low-to-high chop or landmine rotation",
+      "detail": "3 x 8 / side, light"
+     },
+     {
+      "name": "Pallof press with walk-out",
+      "detail": "2 x 8 / side"
+     },
+     {
+      "name": "Open-book rotations + 90/90 hip switches",
+      "detail": "2 x 8 / side"
+     }
+    ]
+   }
+  },
+  "coreA": {
+   "type": "checklist",
+   "name": "Core A",
+   "focus": "Anti-extension (2-3 rounds)",
+   "phases": {
+    "1": [
+     {
+      "name": "Dead bug",
+      "detail": "10 / side"
+     },
+     {
+      "name": "Plank",
+      "detail": "30-45 s"
+     },
+     {
+      "name": "Ab wheel or body saw",
+      "detail": "8-10"
+     }
+    ],
+    "2": [
+     {
+      "name": "Dead bug",
+      "detail": "10 / side"
+     },
+     {
+      "name": "Plank",
+      "detail": "30-45 s"
+     },
+     {
+      "name": "Ab wheel or body saw",
+      "detail": "8-10"
+     }
+    ],
+    "3": [
+     {
+      "name": "Dead bug",
+      "detail": "10 / side"
+     },
+     {
+      "name": "Plank",
+      "detail": "30-45 s"
+     },
+     {
+      "name": "Ab wheel or body saw",
+      "detail": "8-10"
+     }
+    ]
+   }
+  },
+  "coreB": {
+   "type": "checklist",
+   "name": "Core B",
+   "focus": "Anti-rotation and lateral (2-3 rounds)",
+   "phases": {
+    "1": [
+     {
+      "name": "Pallof press",
+      "detail": "10 / side"
+     },
+     {
+      "name": "Side plank",
+      "detail": "30 s / side"
+     },
+     {
+      "name": "Bird dog",
+      "detail": "8 / side"
+     }
+    ],
+    "2": [
+     {
+      "name": "Pallof press",
+      "detail": "10 / side"
+     },
+     {
+      "name": "Side plank",
+      "detail": "30 s / side"
+     },
+     {
+      "name": "Bird dog",
+      "detail": "8 / side"
+     }
+    ],
+    "3": [
+     {
+      "name": "Pallof press",
+      "detail": "10 / side"
+     },
+     {
+      "name": "Side plank",
+      "detail": "30 s / side"
+     },
+     {
+      "name": "Bird dog",
+      "detail": "8 / side"
+     }
+    ]
+   }
+  },
+  "coreC": {
+   "type": "checklist",
+   "name": "Core C",
+   "focus": "Hanging and hollow (2-3 rounds)",
+   "phases": {
+    "1": [
+     {
+      "name": "Hanging knee raise",
+      "detail": "8-12"
+     },
+     {
+      "name": "Hollow-body hold",
+      "detail": "20-30 s"
+     },
+     {
+      "name": "Suitcase carry",
+      "detail": "30 m / side"
+     }
+    ],
+    "2": [
+     {
+      "name": "Hanging knee raise",
+      "detail": "8-12"
+     },
+     {
+      "name": "Hollow-body hold",
+      "detail": "20-30 s"
+     },
+     {
+      "name": "Suitcase carry",
+      "detail": "30 m / side"
+     }
+    ],
+    "3": [
+     {
+      "name": "Hanging knee raise",
+      "detail": "8-12"
+     },
+     {
+      "name": "Hollow-body hold",
+      "detail": "20-30 s"
+     },
+     {
+      "name": "Suitcase carry",
+      "detail": "30 m / side"
+     }
+    ]
+   }
+  },
+  "stretch": {
+   "type": "checklist",
+   "name": "Stretch",
+   "focus": "8-10 min",
+   "phases": {
+    "1": [
+     {
+      "name": "Hip flexors",
+      "detail": ""
+     },
+     {
+      "name": "Hamstrings",
+      "detail": ""
+     },
+     {
+      "name": "Glutes",
+      "detail": ""
+     },
+     {
+      "name": "Thoracic spine (open books)",
+      "detail": ""
+     },
+     {
+      "name": "Hip rotation (90/90)",
+      "detail": ""
+     },
+     {
+      "name": "Lats",
+      "detail": ""
+     },
+     {
+      "name": "Chest and front delts",
+      "detail": ""
+     },
+     {
+      "name": "Forearm flexors and extensors",
+      "detail": "golf elbow area"
+     },
+     {
+      "name": "Left shoulder extra",
+      "detail": "gentle, no pinching"
+     }
+    ],
+    "2": [
+     {
+      "name": "Hip flexors",
+      "detail": ""
+     },
+     {
+      "name": "Hamstrings",
+      "detail": ""
+     },
+     {
+      "name": "Glutes",
+      "detail": ""
+     },
+     {
+      "name": "Thoracic spine (open books)",
+      "detail": ""
+     },
+     {
+      "name": "Hip rotation (90/90)",
+      "detail": ""
+     },
+     {
+      "name": "Lats",
+      "detail": ""
+     },
+     {
+      "name": "Chest and front delts",
+      "detail": ""
+     },
+     {
+      "name": "Forearm flexors and extensors",
+      "detail": "golf elbow area"
+     },
+     {
+      "name": "Left shoulder extra",
+      "detail": "gentle, no pinching"
+     }
+    ],
+    "3": [
+     {
+      "name": "Hip flexors",
+      "detail": ""
+     },
+     {
+      "name": "Hamstrings",
+      "detail": ""
+     },
+     {
+      "name": "Glutes",
+      "detail": ""
+     },
+     {
+      "name": "Thoracic spine (open books)",
+      "detail": ""
+     },
+     {
+      "name": "Hip rotation (90/90)",
+      "detail": ""
+     },
+     {
+      "name": "Lats",
+      "detail": ""
+     },
+     {
+      "name": "Chest and front delts",
+      "detail": ""
+     },
+     {
+      "name": "Forearm flexors and extensors",
+      "detail": "golf elbow area"
+     },
+     {
+      "name": "Left shoulder extra",
+      "detail": "gentle, no pinching"
+     }
+    ]
+   }
+  },
+  "home": {
+   "type": "checklist",
+   "name": "Home block",
+   "focus": "8-10 min",
+   "phases": {
+    "1": [
+     {
+      "name": "Pull-ups (grease the groove)",
+      "detail": "4-6 single strict pull-ups spread through the day, never to failure"
+     },
+     {
+      "name": "Dead hang",
+      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left"
+     },
+     {
+      "name": "Scapular pull-ups",
+      "detail": "3 x 8"
+     },
+     {
+      "name": "Push-ups",
+      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15"
+     },
+     {
+      "name": "Banded or side-lying hip abduction",
+      "detail": "2 x 15 / side"
+     },
+     {
+      "name": "Copenhagen plank",
+      "detail": "2 x 20 s / side"
+     },
+     {
+      "name": "Wall tibialis raise",
+      "detail": "2 x 20"
+     },
+     {
+      "name": "Hollow-body hold",
+      "detail": "2 x 20-30 s"
+     }
+    ],
+    "2": [
+     {
+      "name": "Pull-ups (grease the groove)",
+      "detail": "4-6 single strict pull-ups spread through the day, never to failure"
+     },
+     {
+      "name": "Dead hang",
+      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left"
+     },
+     {
+      "name": "Scapular pull-ups",
+      "detail": "3 x 8"
+     },
+     {
+      "name": "Push-ups",
+      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15"
+     },
+     {
+      "name": "Banded or side-lying hip abduction",
+      "detail": "2 x 15 / side"
+     },
+     {
+      "name": "Copenhagen plank",
+      "detail": "2 x 20 s / side"
+     },
+     {
+      "name": "Wall tibialis raise",
+      "detail": "2 x 20"
+     },
+     {
+      "name": "Hollow-body hold",
+      "detail": "2 x 20-30 s"
+     }
+    ],
+    "3": [
+     {
+      "name": "Pull-ups (grease the groove)",
+      "detail": "4-6 single strict pull-ups spread through the day, never to failure"
+     },
+     {
+      "name": "Dead hang",
+      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left"
+     },
+     {
+      "name": "Scapular pull-ups",
+      "detail": "3 x 8"
+     },
+     {
+      "name": "Push-ups",
+      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15"
+     },
+     {
+      "name": "Banded or side-lying hip abduction",
+      "detail": "2 x 15 / side"
+     },
+     {
+      "name": "Copenhagen plank",
+      "detail": "2 x 20 s / side"
+     },
+     {
+      "name": "Wall tibialis raise",
+      "detail": "2 x 20"
+     },
+     {
+      "name": "Hollow-body hold",
+      "detail": "2 x 20-30 s"
+     }
+    ]
+   }
+  },
+  "preRound": {
+   "type": "checklist",
+   "name": "Pre-round warm-up",
+   "focus": "5-8 min before you tee off",
+   "phases": {
+    "1": [
+     {
+      "name": "Easy walk or march",
+      "detail": "2 min"
+     },
+     {
+      "name": "Open-book thoracic rotation",
+      "detail": "6 / side"
+     },
+     {
+      "name": "90/90 hip switches",
+      "detail": "6 / side"
+     },
+     {
+      "name": "Leg swings, front-back and side-to-side",
+      "detail": "10 each"
+     },
+     {
+      "name": "Band pull-aparts",
+      "detail": "15"
+     },
+     {
+      "name": "Arm circles and shoulder rolls",
+      "detail": "10 each way"
+     },
+     {
+      "name": "Practice swings",
+      "detail": "8 at half speed, then 5 at three-quarter speed"
+     }
+    ],
+    "2": [
+     {
+      "name": "Easy walk or march",
+      "detail": "2 min"
+     },
+     {
+      "name": "Open-book thoracic rotation",
+      "detail": "6 / side"
+     },
+     {
+      "name": "90/90 hip switches",
+      "detail": "6 / side"
+     },
+     {
+      "name": "Leg swings, front-back and side-to-side",
+      "detail": "10 each"
+     },
+     {
+      "name": "Band pull-aparts",
+      "detail": "15"
+     },
+     {
+      "name": "Arm circles and shoulder rolls",
+      "detail": "10 each way"
+     },
+     {
+      "name": "Practice swings",
+      "detail": "8 at half speed, then 5 at three-quarter speed"
+     }
+    ],
+    "3": [
+     {
+      "name": "Easy walk or march",
+      "detail": "2 min"
+     },
+     {
+      "name": "Open-book thoracic rotation",
+      "detail": "6 / side"
+     },
+     {
+      "name": "90/90 hip switches",
+      "detail": "6 / side"
+     },
+     {
+      "name": "Leg swings, front-back and side-to-side",
+      "detail": "10 each"
+     },
+     {
+      "name": "Band pull-aparts",
+      "detail": "15"
+     },
+     {
+      "name": "Arm circles and shoulder rolls",
+      "detail": "10 each way"
+     },
+     {
+      "name": "Practice swings",
+      "detail": "8 at half speed, then 5 at three-quarter speed"
+     }
+    ]
+   }
+  },
+  "runTue": {
+   "type": "run",
+   "name": "Run (quality)",
+   "focus": "Tuesday",
+   "runKey": "tue"
+  },
+  "runThu": {
+   "type": "run",
+   "name": "Run (easy)",
+   "focus": "Thursday",
+   "runKey": "thu"
+  },
+  "runSun": {
+   "type": "run",
+   "name": "5K time trial",
+   "focus": "Week 12",
+   "runKey": "sun"
+  }
+ },
+ "schedule": {
+  "12": [
+   {
+    "label": "Test: Upper",
+    "items": [
+     "testUpper",
+     "stretch"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Easy run",
+    "items": [
+     "runTue"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Test: Lower",
+    "items": [
+     "testLower",
+     "stretch"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Rest",
+    "items": [],
+    "note": ""
+   },
+   {
+    "label": "Test: Pull",
+    "items": [
+     "testPull",
+     "stretch"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Rest",
+    "items": [],
+    "note": "Rest or an easy walk."
+   },
+   {
+    "label": "5K time trial",
+    "items": [
+     "runSun"
+    ],
+    "note": ""
+   }
+  ],
+  "default": [
+   {
+    "label": "Upper A + Golf",
+    "items": [
+     "upperA",
+     "golf",
+     "stretch"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Run + Home",
+    "items": [
+     "runTue",
+     "home"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Lower A",
+    "items": [
+     "lowerA",
+     "coreA",
+     "stretch"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Easy run + Home",
+    "items": [
+     "runThu",
+     "home",
+     "preRound"
+    ],
+    "note": "Best day for golf. Pre-round warm-up is optional if you are not playing."
+   },
+   {
+    "label": "Upper B",
+    "items": [
+     "upperB",
+     "coreB",
+     "stretch"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Lower B",
+    "items": [
+     "lowerB",
+     "coreC",
+     "stretch"
+    ],
+    "note": ""
+   },
+   {
+    "label": "Rest",
+    "items": [],
+    "note": "Full rest. A second round of golf is fine if your back feels good."
+   }
+  ]
+ },
+ "runs": {
+  "tue": {
+   "1": "2-2.5 mi easy @ 10:30-11:00/mi",
+   "2": "2-2.5 mi easy @ 10:30-11:00/mi",
+   "3": "3 mi easy",
+   "4": "Deload: 2 mi easy + 4 x 20 s strides",
+   "5": "Warm up 10 min easy + 4 strides. 5 x 400 m @ 9:10-9:20/mi (~2:18-2:20), 90 s jog between. Cool down 5 min.",
+   "6": "Warm up 10 min easy + 4 strides. 5 x 400 m @ 9:10-9:20/mi (~2:18-2:20), 90 s jog between. Cool down 5 min.",
+   "7": "Warm up 10 min easy + 4 strides. 2 x 1 km @ ~9:15/mi, 3 min easy between. Cool down 5 min.",
+   "8": "Deload: 2 mi easy + strides",
+   "9": "Warm up 10 min easy + 4 strides. 6 x 400 m @ 8:45-9:00/mi (~2:11-2:15), or 4 x 800 m @ ~9:00/mi. Cool down 5 min.",
+   "10": "Warm up 10 min easy + 4 strides. 6 x 400 m @ 8:45-9:00/mi (~2:11-2:15), or 4 x 800 m @ ~9:00/mi. Cool down 5 min.",
+   "11": "Warm up 10 min easy + 4 strides. 3 x 800 m @ ~8:55-9:00/mi, 2 min jog between, or 1 mile at goal pace. Cool down 5 min.",
+   "12": "Easy 20 min + 4 strides (before leg tests Wednesday)"
+  },
+  "thu": {
+   "1": "2 mi easy + 4-6 x 20 s strides",
+   "2": "2 mi easy + 4-6 x 20 s strides",
+   "3": "2-3 mi easy",
+   "4": "2 mi easy",
+   "5": "3 mi easy + strides",
+   "6": "3 mi easy + strides",
+   "7": "3 mi easy",
+   "8": "2 mi easy",
+   "9": "3-3.5 mi easy + strides",
+   "10": "3-3.5 mi easy + strides",
+   "11": "3 mi easy",
+   "12": ""
+  },
+  "sun": {
+   "12": "5K time trial at ~9:00/mi (about 28:00). Warm up 10 min + 4 strides first."
+  }
+ }
+}
