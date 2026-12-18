@@ -132,7 +132,7 @@ h1, .stitle, .brand { font-family: var(--head-font); text-transform: var(--head-
 /* Iron: black, hard edges, loud condensed headings, lime accent */
 :root[data-look="iron"], :root[data-look="iron"]:not([data-theme="dark"]) {
   --bg: #000; --surface: #0c0c0c; --surface2: #161616; --border: #2b2b2b; --text: #f5f5f5; --muted: #8d8d8d;
-  --accent: #c6ff00; --accent-ink: #0b1200; --ok: #c6ff00; --mid: #ffb300; --miss: #ff3d3d; --warn-bg: #2a2200;
+  --accent: #ff3b3b; --accent-ink: #1a0000; --ok: #3ddc84; --mid: #ffc233; --miss: #ff9a3d; --warn-bg: #2a2200;
   --radius: 3px; --radius-sm: 2px; --head-font: "Arial Narrow", "Roboto Condensed", Impact, sans-serif; --head-weight: 900; --head-case: uppercase; --head-track: .04em;
 }
 :root[data-look="iron"] h1 { font-weight: 900; font-size: 1.7rem; }
