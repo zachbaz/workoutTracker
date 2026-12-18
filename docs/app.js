@@ -410,7 +410,8 @@
         <li>Permissions &rarr; Repository &rarr; Contents: Read and write.</li>
         <li>To use Update future workouts, also set Actions: Read and write.</li>
         <li>Set an expiry, generate, paste it above, and save. It stays on this phone only.</li></ol></details>
-      <div class="pad"><button class="danger" id="s-reset" type="button">Erase local data on this device</button></div>`;
+      <div class="pad"><button class="danger" id="s-clearlogs" type="button">Clear logs on this device (keep settings and token)</button></div>
+      <div class="pad0"><button class="danger" id="s-reset" type="button">Erase everything on this device</button></div>`;
   }
 
   // ------------------------------------------------------------ interaction
@@ -506,6 +507,11 @@
       save(); toast('Settings saved.');
     } else if (t.id === 's-sync') {
       doSync();
+    } else if (t.id === 's-clearlogs') {
+      if (confirm('Clear all logs and notes on this device? Your settings and token stay. Logs already on GitHub are not deleted.')) {
+        state.logs = {}; state.synced = {}; state.shas = {}; state.latestUpdate = null; state.latestSha = null; state.action = null;
+        save(); updateBadge(); toast('Logs cleared on this device.'); route();
+      }
     } else if (t.id === 's-reset') {
       if (confirm('Erase all logs and settings on this device? Synced logs stay on GitHub.')) {
         try { localStorage.removeItem(LS_KEY); } catch (e) { /* ignore */ }
