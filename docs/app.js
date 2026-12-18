@@ -278,7 +278,7 @@
           <div class="sugg ${sg.flag ? 'flag' : ''}">${sg.last ? `<div class="small">Last: ${esc(sg.last)}</div>` : ''}<div class="small"><b>${e.kind === 'bw' && !sg.w ? 'Today' : `Today: ${fmtW(sg.w)} lb`}</b> &middot; ${esc(sg.why)}</div></div>
           <div class="sets">${rows}</div>
           <div class="exfoot"><button class="addset" type="button">+ Add set</button></div>
-          <textarea class="exnote" rows="1" placeholder="Notes (too easy, felt off, elbow, etc.)">${esc(le ? le.note : '')}</textarea>
+          <textarea class="exnote" rows="1" placeholder="Notes (too easy, felt off, elbow...). Start with Pref: for a preference.">${esc(le ? le.note : '')}</textarea>
         </div>`;
       }).join('');
       return grp.items.length > 1
@@ -293,7 +293,7 @@
 
   function sessionFooter(log) {
     return `<div class="foot">
-      <textarea class="snote" rows="2" placeholder="Session notes (energy, back, elbow, anything)">${esc(log ? log.note : '')}</textarea>
+      <textarea class="snote" rows="2" placeholder="Session notes (energy, back, elbow, anything). Start with Pref: for a preference.">${esc(log ? log.note : '')}</textarea>
       <button class="primary finish" type="button">${log && log.done ? 'Marked complete (tap to undo)' : 'Mark session complete'}</button>
     </div>`;
   }
@@ -566,13 +566,19 @@
       }
     }
     const cutoff = ymd(addDays(new Date(), -14));
-    const notes = Object.values(state.logs).flatMap((l) => {
+    const all = Object.values(state.logs).flatMap((l) => {
       const n = [];
-      if (l.date >= cutoff && l.note) n.push({ date: l.date, session: l.name, note: l.note });
-      for (const e of l.exercises || []) if (l.date >= cutoff && e.note) n.push({ date: l.date, session: l.name, exercise: e.name, note: e.note });
+      if (l.note) n.push({ date: l.date, session: l.name, note: l.note });
+      for (const e of l.exercises || []) if (e.note) n.push({ date: l.date, session: l.name, exercise: e.name, note: e.note });
       return n;
-    });
-    return { generatedAt: new Date().toISOString(), currentWeek: wk, planVersion: P().version, targets: out, recentNotes: notes };
+    }).sort((a, b) => (a.date < b.date ? -1 : 1));
+    // Notes that read like a preference ("Pref: ...", "I'd rather...", "I like...") so they can be folded into preferences/preferences.md.
+    const PREF = /^\s*pref(erence)?s?\b|\bi('d| would)? (prefer|rather|like|love|hate|want|don.?t (like|want))\b/i;
+    return {
+      generatedAt: new Date().toISOString(), currentWeek: wk, planVersion: P().version, targets: out,
+      recentNotes: all.filter((n) => n.date >= cutoff),
+      preferenceNotes: all.filter((n) => PREF.test(n.note))
+    };
   }
 
   async function doSync() {
