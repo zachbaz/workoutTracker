@@ -43,6 +43,11 @@
     s.program = s.program || null;
     s.programSha = s.programSha || null;
     s.lastSync = s.lastSync || null;
+    s.overrides = s.overrides || null;      // per-week plan edits from the Update future workouts job (data repo: plan/overrides.json)
+    s.overridesSha = s.overridesSha || null;
+    s.latestUpdate = s.latestUpdate || null; // summary of the last plan update (data repo: updates/latest.json)
+    s.latestSha = s.latestSha || null;
+    s.action = s.action || null;             // last workflow the app started
     return s;
   }
   let state = loadState();
@@ -70,6 +75,10 @@
     const w = weekInfo(week);
     if (!s) return null;
     if (s.type === 'lift') {
+      const ov = state.overrides && state.overrides.weeks && state.overrides.weeks[String(week)] && state.overrides.weeks[String(week)][key];
+      if (ov && Array.isArray(ov.exercises) && ov.exercises.length) {
+        return Object.assign({}, s, { key, exercises: clone(ov.exercises), updateNote: ov.note || '' }); // an update already set the final sets
+      }
       const exercises = clone(s.phases[w.phase]);
       if (w.deload) exercises.forEach((e) => { e.sets = Math.max(1, e.sets - 1); });
       return Object.assign({}, s, { key, exercises });
@@ -134,6 +143,9 @@
     const h = historyFor(e.id, sid);
     const [lo, hi] = e.reps;
     const w = weekInfo(week);
+    if (e.force != null) { // weight pinned by a plan update
+      return { w: Number(e.force), why: e.forceWhy || 'Set by your last plan update.', last: h.length ? h[0].sets.map((s) => `${fmtW(s.w)}x${s.r}`).join(', ') : null };
+    }
     if (!h.length) {
       return { w: e.start, last: null, why: e.kind === 'bw' && !e.start ? 'Bodyweight. Log your reps and I will build from them.' : 'Starting weight. Adjust to leave the target reps in reserve.' };
     }
@@ -200,7 +212,19 @@
       <a class="step" href="#/week/${Math.max(1, n - 1)}" aria-label="Previous week">&#8249;</a>
       <div><h1>Week ${n} <small>of 12</small></h1><div class="muted">Phase ${w.phase}: ${PHASE[w.phase]} &middot; ${tag}</div></div>
       <a class="step" href="#/week/${Math.min(12, n + 1)}" aria-label="Next week">&#8250;</a>
-    </div>${cards}`;
+    </div>${cards}${updateCard()}`;
+  }
+
+  function updateCard() {
+    const u = state.latestUpdate;
+    const a = state.action;
+    const upd = u
+      ? `<div class="small muted">Last update ${esc(u.date || '')}${u.changed === false ? ' (no changes needed)' : ''}</div>${(u.summary || []).map((x) => `<div class="small">&bull; ${esc(x)}</div>`).join('')}`
+      : '<div class="small muted">Nothing yet. After a few logged workouts, tap Update future workouts.</div>';
+    return `<div class="card pad"><div class="stitle">Plan updates</div>${upd}
+      <div class="pad0"><button class="primary" id="u-run" type="button">Update future workouts</button></div>
+      <div class="btnrow"><button class="hit" id="u-check" type="button">Check status</button><button class="hit" id="u-undo" type="button">Undo last update</button></div>
+      <div class="small" id="umsg">${esc(a ? a.msg || '' : '')}</div></div>`;
   }
 
   function viewDay(date) {
@@ -287,7 +311,7 @@
     }).join('');
     const warm = (s.warmup || []).length ? `<details class="warm"><summary>Warm-up</summary><ul>${s.warmup.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
     return `${back(`#/day/${date}`, DOW[info.dayIdx])}
-      <h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)} &middot; Week ${info.week}${w.deload ? ' (deload)' : ''}</div>${warm}
+      <h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)} &middot; Week ${info.week}${w.deload ? ' (deload)' : ''}</div>${s.updateNote ? `<div class="note">Plan update: ${esc(s.updateNote)}</div>` : ''}${warm}
       ${html}${sessionFooter(log)}`;
   }
 
@@ -379,10 +403,12 @@
         <div class="pad0"><button class="primary" id="s-sync" type="button">Sync now</button></div>
         <div id="syncmsg" class="small"></div>
       </div>
+      ${updateCard()}
       <details class="card pad"><summary>How to make the GitHub token</summary>
         <ol class="small"><li>GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Fine-grained tokens &rarr; Generate new token.</li>
         <li>Repository access: only select your private data repo.</li>
         <li>Permissions &rarr; Repository &rarr; Contents: Read and write.</li>
+        <li>To use Update future workouts, also set Actions: Read and write.</li>
         <li>Set an expiry, generate, paste it above, and save. It stays on this phone only.</li></ol></details>
       <div class="pad"><button class="danger" id="s-reset" type="button">Erase local data on this device</button></div>`;
   }
@@ -405,7 +431,12 @@
   function saveExercise(exEl) {
     const c = ctx(); if (!c) return;
     const log = ensureLog(c.date, c.key);
-    const e = liftEx(log, exEl.dataset.ex);
+    let e = liftEx(log, exEl.dataset.ex);
+    if (!e) { // the plan changed after this log was created
+      const def = resolveSession(c.key, log.week).exercises.find((x) => x.id === exEl.dataset.ex);
+      e = { id: def.id, name: def.name, planned: def.sets, reps: def.reps, sets: [], note: '' };
+      log.exercises.push(e);
+    }
     e.sets = readSets(exEl);
     e.note = exEl.querySelector('.exnote').value;
     touch(log);
@@ -482,6 +513,12 @@
       }
     } else if (t.id === 'copysum') {
       copyText(buildSummary(7)); toast('Copied. Paste it into Claude.');
+    } else if (t.id === 'u-run') {
+      runWorkflow('update-plan.yml', 'Update future workouts');
+    } else if (t.id === 'u-undo') {
+      if (confirm('Undo the last automatic plan update?')) runWorkflow('undo-plan.yml', 'Undo');
+    } else if (t.id === 'u-check') {
+      checkWorkflow();
     }
   });
 
@@ -582,11 +619,11 @@
   }
 
   async function doSync() {
-    if (ui.busy) return;
+    if (ui.busy) return false;
     const s = state.settings;
     const msg = document.getElementById('syncmsg');
     const say = (m) => { if (msg) msg.textContent = m; };
-    if (!s.dataRepo || !s.token) { toast('Add your data repo and token in Settings first.'); location.hash = '#/settings'; return; }
+    if (!s.dataRepo || !s.token) { toast('Add your data repo and token in Settings first.'); location.hash = '#/settings'; return false; }
     ui.busy = true; document.getElementById('syncbtn').classList.add('spin'); say('Syncing...');
     try {
       let pulled = 0; let pushed = 0;
@@ -629,14 +666,79 @@
           state.programSha = pf.sha;
         }
       } catch (e) { /* plan check is best-effort; Pages also serves the latest plan on load */ }
+      // 5. pull plan edits and the last update summary from the private data repo (both optional)
+      try {
+        const of = await getFile('plan/overrides.json');
+        if (of && of.sha !== state.overridesSha) {
+          const o = JSON.parse(b64dec(of.content));
+          if (!state.overrides || (o.rev || 0) >= (state.overrides.rev || 0)) { state.overrides = o; planNote = planNote || ' Plan edits loaded.'; }
+          state.overridesSha = of.sha;
+        }
+        const lf = await getFile('updates/latest.json');
+        if (lf && lf.sha !== state.latestSha) { state.latestUpdate = JSON.parse(b64dec(lf.content)); state.latestSha = lf.sha; }
+      } catch (e) { /* optional */ }
       state.lastSync = new Date().toISOString(); save(); updateBadge();
       const m = `Synced: ${pushed} sent, ${pulled} received.${planNote}`;
       toast(m); route(); say(m);
+      return true;
     } catch (e) {
       const m = e.message && e.message.includes('Failed to fetch') ? 'Offline or blocked. Try again with a connection.' : e.message;
       toast(m); say(m);
+      return false;
     } finally {
       ui.busy = false; document.getElementById('syncbtn').classList.remove('spin');
+    }
+  }
+
+  // ------------------------------------------------- plan update workflows
+  function actionMsg(m) {
+    if (state.action) state.action.msg = m;
+    save();
+    const el = document.getElementById('umsg');
+    if (el) el.textContent = m;
+    toast(m);
+  }
+  async function runWorkflow(wf, label) {
+    const s = state.settings;
+    if (ui.busy) return;
+    if (!s.dataRepo || !s.token) { toast('Add your data repo and token in Settings first.'); location.hash = '#/settings'; return; }
+    if (wf === 'update-plan.yml') { // send the latest logs first so the job sees them
+      const ok = await doSync();
+      if (!ok) return;
+    }
+    ui.busy = true;
+    try {
+      const r = await gh(`/actions/workflows/${wf}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: s.branch }) });
+      if (r.status === 204) {
+        state.action = { wf, at: new Date().toISOString(), msg: '', done: false };
+        actionMsg(`${label} started. It takes a few minutes. Tap Check status.`);
+      } else if (r.status === 404 || r.status === 403) {
+        throw new Error(`Could not start it (${r.status}). The token needs Actions: Read and write on the data repo, and the workflow must exist there.`);
+      } else {
+        throw await apiError(r, 'starting the workflow');
+      }
+    } catch (e) {
+      const m = e.message && e.message.includes('Failed to fetch') ? 'Offline or blocked. Try again with a connection.' : e.message;
+      toast(m); const el = document.getElementById('umsg'); if (el) el.textContent = m;
+    } finally { ui.busy = false; }
+  }
+  async function checkWorkflow() {
+    const a = state.action;
+    if (!a) { actionMsg('Nothing has been started from this phone yet.'); return; }
+    try {
+      const r = await gh(`/actions/workflows/${a.wf}/runs?per_page=1&branch=${encodeURIComponent(state.settings.branch)}`);
+      if (!r.ok) throw await apiError(r, 'checking the job');
+      const run = ((await r.json()).workflow_runs || [])[0];
+      if (!run || new Date(run.created_at) < new Date(a.at) - 120000) { actionMsg('Waiting for the job to start. Check again in a moment.'); return; }
+      if (run.status !== 'completed') { actionMsg(`Running (${run.status}). Check again in a minute.`); return; }
+      if (run.conclusion === 'success') {
+        if (!a.done) { a.done = true; save(); await doSync(); }
+        actionMsg('Finished. The new plan is loaded. Check the Week tab.');
+      } else {
+        a.done = true; actionMsg(`The job ended with "${run.conclusion}". Nothing was changed. Details: ${run.html_url}`);
+      }
+    } catch (e) {
+      toast(e.message);
     }
   }
 

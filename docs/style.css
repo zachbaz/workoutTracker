@@ -98,6 +98,8 @@ button { font: inherit; cursor: pointer; }
 .addset { margin-top: 6px; background: none; border: 0; color: var(--accent); font-weight: 600; padding: 8px 0; }
 .primary { width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1rem; }
 .danger { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--miss); background: none; color: var(--miss); font-weight: 600; }
+.btnrow { display: flex; gap: 8px; margin-bottom: 8px; }
+.btnrow .hit { flex: 1; }
 .foot { margin: 16px 0 8px; }
 .foot textarea { margin: 0 0 10px; }
 
