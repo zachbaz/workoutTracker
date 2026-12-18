@@ -555,12 +555,14 @@
   function buildTargets() {
     const wk = currentWeek();
     const out = {};
-    for (const [key, s] of Object.entries(P().sessions)) {
-      if (s.type !== 'lift') continue;
-      const rs = resolveSession(key, wk);
-      for (const e of rs.exercises) {
+    // Only the lift sessions scheduled this week, keyed by session so shared lifts (e.g. DB bench in a test session) never overwrite each other.
+    const keys = new Set([0, 1, 2, 3, 4, 5, 6].flatMap((i) => daySchedule(wk, i).items));
+    for (const key of keys) {
+      const s = P().sessions[key];
+      if (!s || s.type !== 'lift') continue;
+      for (const e of resolveSession(key, wk).exercises) {
         const sg = suggest(e, wk, null);
-        out[e.id] = { name: e.name, session: key, target: `${e.sets}x${e.reps.join('-')}`, nextWeight: sg.w, why: sg.why, last: sg.last };
+        out[`${key}/${e.id}`] = { name: e.name, target: `${e.sets}x${e.reps.join('-')}`, nextWeight: sg.w, why: sg.why, last: sg.last };
       }
     }
     const cutoff = ymd(addDays(new Date(), -14));
