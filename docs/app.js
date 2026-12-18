@@ -12,6 +12,7 @@
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const dayDiff = (a, b) => Math.round((parseDate(a) - parseDate(b)) / 86400000);
   const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dowOf = (date) => DOW[(parseDate(date).getDay() + 6) % 7];
   const short = (s) => parseDate(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   const fmtW = (w) => (Number.isInteger(w) ? String(w) : w.toFixed(1));
   const PHASE = { 1: 'Rebuild', 2: 'Build', 3: 'Strength' };
@@ -36,7 +37,7 @@
     let s = null;
     try { s = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) { /* ignore */ }
     s = s || {};
-    s.settings = Object.assign({ branch: 'main', token: '', startDate: nextMonday() }, guessRepos(), s.settings);
+    s.settings = Object.assign({ branch: 'main', token: '', startDate: ymd(new Date()) }, guessRepos(), s.settings);
     s.logs = s.logs || {};
     s.synced = s.synced || {};   // id -> updatedAt at last push
     s.shas = s.shas || {};       // id -> blob sha on GitHub
@@ -204,7 +205,7 @@
         return `<span class="chip ${done ? 'done' : ''}">${done ? '&#10003; ' : ''}${esc(P().sessions[k].name)}</span>`;
       }).join('');
       return `<a class="card day ${d === today ? 'today' : ''}" href="#/day/${d}">
-        <div class="dow"><b>${DOW[i]}</b><span>${short(d)}</span></div>
+        <div class="dow"><b>${dowOf(d)}</b><span>${short(d)}</span></div>
         <div class="dbody"><div class="dlabel">${esc(sch.label)}</div><div class="chips">${chips || '<span class="muted">Rest</span>'}</div></div>
       </a>`;
     }).join('');
@@ -248,7 +249,7 @@
         <div class="muted small">${esc(s.focus || '')}</div><div class="small">${esc(prog)}</div></div><span class="chev">&#8250;</span></a>`;
     }).join('');
     return `${back(`#/week/${info.week}`, `Week ${info.week}`)}
-      <h1>${DOW[info.dayIdx]} <small>${short(date)}</small></h1><div class="muted">${esc(sch.label)}</div>
+      <h1>${dowOf(date)} <small>${short(date)}</small></h1><div class="muted">${esc(sch.label)}</div>
       ${sch.note ? `<p class="note">${esc(sch.note)}</p>` : ''}${cards || '<p class="muted pad">Nothing scheduled. Rest up.</p>'}`;
   }
 
@@ -310,7 +311,7 @@
         : body;
     }).join('');
     const warm = (s.warmup || []).length ? `<details class="warm"><summary>Warm-up</summary><ul>${s.warmup.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
-    return `${back(`#/day/${date}`, DOW[info.dayIdx])}
+    return `${back(`#/day/${date}`, dowOf(date))}
       <h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)} &middot; Week ${info.week}${w.deload ? ' (deload)' : ''}</div>${s.updateNote ? `<div class="note">Plan update: ${esc(s.updateNote)}</div>` : ''}${warm}
       ${html}${sessionFooter(log)}`;
   }
@@ -328,7 +329,7 @@
       const done = log && log.items[i] && log.items[i].done;
       return `<label class="check ${done ? 'done' : ''}" data-i="${i}"><input type="checkbox" ${done ? 'checked' : ''}><div><div>${esc(it.name)}</div>${it.detail ? `<div class="muted small">${esc(it.detail)}</div>` : ''}</div></label>`;
     }).join('');
-    return `${back(`#/day/${date}`, DOW[info.dayIdx])}<h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)}</div>
+    return `${back(`#/day/${date}`, dowOf(date))}<h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)}</div>
       <div class="card list">${items}</div>${sessionFooter(log)}`;
   }
 
@@ -345,7 +346,7 @@
   function viewRun(date, key, info, s) {
     const log = state.logs[logId(date, key)];
     const r = (log && log.run) || { dist: '', time: '' };
-    return `${back(`#/day/${date}`, DOW[info.dayIdx])}<h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)} &middot; Week ${info.week}</div>
+    return `${back(`#/day/${date}`, dowOf(date))}<h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)} &middot; Week ${info.week}</div>
       <div class="card pad"><div>${esc(s.plan) || 'No run scheduled.'}</div></div>
       <div class="card pad runfields">
         <label class="fld"><span>miles</span><input id="rdist" inputmode="decimal" value="${esc(r.dist)}" placeholder="3.0"></label>
@@ -390,7 +391,7 @@
     const n = unsynced().length;
     return `<h1>Settings</h1>
       <div class="card pad form">
-        <label>Program start (a Monday)<input id="s-start" type="date" value="${esc(s.startDate)}"></label>
+        <label>Program start (day 1 = Upper A)<input id="s-start" type="date" value="${esc(s.startDate)}"></label>
         <label>App repo, public (owner/name)<input id="s-repo" value="${esc(s.repo)}" autocapitalize="off" autocomplete="off" placeholder="owner/workoutTracker"></label>
         <label>Data repo, private (owner/name)<input id="s-data" value="${esc(s.dataRepo)}" autocapitalize="off" autocomplete="off" placeholder="owner/workoutTracker-data"></label>
         <label>Branch<input id="s-branch" value="${esc(s.branch)}" autocapitalize="off"></label>
