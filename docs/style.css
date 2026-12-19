@@ -173,7 +173,7 @@ nav a:active { transform: scale(.92); opacity: .8; }
 .check input { transition: transform .15s ease; }
 .check input:checked { transform: scale(1.12); }
 #toast { transition: opacity .22s ease, transform .22s ease; }
-details.warm[open] > ul, details[open] > ol { animation: dropIn .22s ease both; }
+details.warm[open] > .warmbody, details[open] > ol { animation: dropIn .22s ease both; }
 @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes enterFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes enterFwd { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
@@ -187,3 +187,9 @@ details.warm[open] > ul, details[open] > ol { animation: dropIn .22s ease both; 
 @media (prefers-reduced-motion: reduce) {
   #app, #app *, .set, .check input, details > * { animation: none !important; transition: none !important; }
 }
+
+.why { color: var(--text); opacity: .85; } .why b { color: var(--accent); }
+.wnote { margin-top: 4px; }
+details.warm { margin: 10px 0; }
+details.warm summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.warmbody .card.list { margin: 4px 0; }

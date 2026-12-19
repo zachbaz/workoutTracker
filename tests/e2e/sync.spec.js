@@ -1,7 +1,7 @@
 import { test, expect, open, readState, fakeGitHub, decode, D, liftLog, program } from "./helpers.js";
 
 const settings = { token: "github_pat_test", dataRepo: "me/app-data", repo: "me/app", branch: "main" };
-const logA = liftLog(D.upperA, "upperA", 1, [{ id: "db-bench", sets: [[45, 8], [45, 8], [45, 7]], note: "Pref: heavier pressing" }], { done: false, updatedAt: "2026-12-18T10:00:00.000Z" });
+const logA = liftLog(D.upperA, "upperA", 1, [{ id: "db-bench", sets: [[45, 8], [45, 8], [45, 7]], note: "Pref: heavier pressing" }], { done: false, updatedAt: "2026-12-18T10:00:00.000Z", warm: { items: [{ name: "5 min easy cardio", done: true }], note: "pushups were hard" } });
 const seed = { settings, logs: { [logA.id]: logA } };
 
 test.describe("sync", () => {
@@ -21,7 +21,8 @@ test.describe("sync", () => {
     expect(Object.keys(targets.targets).every((k) => /^(upperA|lowerA|upperB|lowerB)\//.test(k))).toBe(true);
     expect(targets.targets["upperA/db-bench"]).toMatchObject({ target: "3x8-10" });
     expect(targets.preferenceNotes.map((n) => n.note)).toEqual(["Pref: heavier pressing"]);
-    expect(targets.recentNotes.length).toBe(1);
+    expect(targets.recentNotes.map((n) => n.note)).toContain("pushups were hard");
+    expect(targets.recentNotes.length).toBe(2);
   });
 
   test("does not resend logs that are already synced", async ({ page }) => {

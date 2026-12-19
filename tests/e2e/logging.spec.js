@@ -11,9 +11,9 @@ test.describe("logging a lift session", () => {
     await expect(page.locator(".ex").first()).toContainText("3 x 8-10");
     const warm = page.locator("details.warm");
     await expect(warm).toHaveAttribute("open", "");
-    await expect(warm.locator("li").first()).toBeVisible();
+    await expect(warm.locator(".check").first()).toBeVisible();
     await warm.locator("summary").click(); // can still be collapsed
-    await expect(warm.locator("li").first()).toBeHidden();
+    await expect(warm.locator(".check").first()).toBeHidden();
   });
 
   test("supersets are grouped and labelled, at most two pairs per lift day", async ({ page }) => {
@@ -109,7 +109,7 @@ test.describe("logging a lift session", () => {
 });
 
 test.describe("checklists", () => {
-  test("stretch list shows a few suggestions under every stretch", async ({ page }) => {
+  test("stretch list shows a few suggestions and a purpose under every stretch", async ({ page }) => {
     await open(page, `#/s/${D.lowerA}/stretch`);
     const items = page.locator(".check");
     expect(await items.count()).toBe(program.sessions.stretch.phases[1].length);
@@ -117,6 +117,7 @@ test.describe("checklists", () => {
       const sub = items.nth(i).locator(".muted.small");
       await expect(sub).toBeVisible();
       expect((await sub.textContent()).length).toBeGreaterThan(25);
+      await expect(items.nth(i).locator(".why")).toContainText("For:");
     }
     await expect(items.first()).toContainText("Hip flexors");
   });
@@ -194,37 +195,53 @@ test.describe("dev notes: weight carry-over", () => {
   });
 });
 
-test.describe("dev notes: stretch no longer repeats the golf block", () => {
-  test("on a day with the golf block, open books and 90/90 are left out of the stretch list", async ({ page }) => {
-    await open(page, `#/s/${D.upperA}/stretch`);
-    const names = await page.locator(".check").evaluateAll((els) => els.map((e) => e.dataset.name));
-    expect(names).not.toContain("Thoracic spine (open books)");
-    expect(names).not.toContain("Hip rotation (90/90)");
-    expect(names).toContain("Hip flexors");
-    await expect(page.locator(".check")).toHaveCount(program.sessions.stretch.phases[1].length - 2);
+test.describe("warm-up checklist", () => {
+  test("each warm-up item can be ticked, shows what it is for, and is saved", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/upperA`);
+    const items = page.locator('details.warm .check');
+    expect(await items.count()).toBe(program.sessions.upperA.warmup.length);
+    await expect(items.first().locator(".why")).toContainText("For:");
+    await expect(page.locator("details.warm summary")).toContainText(`0/${program.sessions.upperA.warmup.length}`);
+    await items.nth(0).locator("input").check();
+    await items.nth(1).locator("input").check();
+    await expect(page.locator("details.warm summary")).toContainText(`2/${program.sessions.upperA.warmup.length}`);
+    await expect(items.nth(0)).toHaveClass(/done/);
+    await page.reload();
+    await expect(page.locator('details.warm .check input:checked')).toHaveCount(2);
+    const log = (await readState(page)).logs[`${D.upperA}_upperA`];
+    expect(log.warm.items.filter((x) => x.done)).toHaveLength(2);
   });
 
-  test("on other days the full stretch list is shown", async ({ page }) => {
-    await open(page, `#/s/${D.lowerA}/stretch`);
-    await expect(page.locator(".check")).toHaveCount(program.sessions.stretch.phases[1].length);
-    await expect(page.locator(".check", { hasText: "Thoracic spine" })).toBeVisible();
+  test("warm-up ticks do not mix up with exercise sets or the unsynced count of other logs", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/upperA`);
+    await page.locator('details.warm .check').first().locator("input").check();
+    await expect(page.locator("#badge")).toHaveText("1");
+    await expect(page.locator(".exname").first()).toHaveText(program.sessions.upperA.phases[1][0].name);
   });
 
-  test("the day card counts only the items shown that day", async ({ page }) => {
-    await open(page, `#/s/${D.upperA}/stretch`);
-    await page.locator(".check").first().locator("input").check();
-    await page.locator("a.back").click();
-    await expect(page.locator("a.card.session", { hasText: "Stretch" })).toContainText(`1/${program.sessions.stretch.phases[1].length - 2} done`);
+  test("the warm-up has its own notes box that is saved", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/upperA`);
+    await page.locator(".wnote").fill("shoulder felt tight, did extra cuff work");
+    await page.reload();
+    await expect(page.locator(".wnote")).toHaveValue("shoulder felt tight, did extra cuff work");
   });
 
-  test("an older log made with the full list still shows its ticks", async ({ page }) => {
-    const items = program.sessions.stretch.phases[1].map((i, n) => ({ name: i.name, done: n < 3 }));
-    await page.addInitScript(([k, id, items, date]) => {
-      localStorage.setItem(k, JSON.stringify({ settings: { startDate: "2026-12-18" }, logs: { [id]: { id, date, week: 1, key: "stretch", name: "Stretch", type: "checklist", note: "", done: true, updatedAt: "2026-12-18T10:00:00.000Z", items } } }));
-    }, ["workoutTracker.v1", `${D.upperA}_stretch`, items, D.upperA]);
-    await open(page, `#/s/${D.upperA}/stretch`);
-    await expect(page.locator(".check input:checked")).toHaveCount(3);
-    await page.locator(".check").nth(4).locator("input").check();
-    await expect(page.locator(".check input:checked")).toHaveCount(4);
+  test("the first upper-body warm-up push-up plus is a light volume", async () => {
+    const pp = program.sessions.upperA.warmup.find((w) => /push-up plus/i.test(w.name));
+    expect(pp.detail).toMatch(/2 x 5/);
+  });
+});
+
+test.describe("what each exercise is for", () => {
+  for (const [key, date] of [["golf", D.upperA], ["coreA", D.lowerA], ["coreB", D.upperB], ["coreC", D.lowerB], ["home", D.runThu], ["preRound", D.runThu]]) {
+    test(`${key} shows a purpose on every item`, async ({ page }) => {
+      await open(page, `#/s/${date}/${key}`);
+      const rows = page.locator(".check");
+      for (let i = 0; i < (await rows.count()); i++) await expect(rows.nth(i).locator(".why")).toContainText("For:");
+    });
+  }
+  test("the golf block explains the half-kneeling Pallof press", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/golf`);
+    await expect(page.locator(".check", { hasText: "Half-kneeling Pallof press" }).locator(".why")).toContainText("obliques");
   });
 });
