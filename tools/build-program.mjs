@@ -3,7 +3,7 @@
 // Tags: plain numbers are straight sets. A1/A2, B1/B2 are supersets (alternate the pair). Max 2 pairs per lift day.
 import { writeFileSync, readFileSync } from "node:fs";
 
-const PROGRAM_VERSION = 4;
+const PROGRAM_VERSION = 5;
 
 // ---- helpers -------------------------------------------------------------
 // ex(id, name, tag, sets, lo, hi, opts)
@@ -119,52 +119,74 @@ const testPull = [
 ];
 
 // ---- Checklists ----------------------------------------------------------
-const ck = (name, detail = "", extra = {}) => ({ name, detail, ...extra });
+// ck(name, detail, why): detail = how much / which variations, why = what it is for (shown as "For: ...").
+const ck = (name, detail = "", why = "") => ({ name, detail, why });
 const golf1 = [
-  ck("Half-kneeling Pallof press", "3 x 10 / side, 2 s pause"),
-  ck("Half-kneeling cable chop (high to low)", "2 x 10 / side, light and slow"),
-  ck("Open-book thoracic rotation", "2 x 8 / side"),
-  ck("90/90 hip switches", "2 x 8 / side")
+  ck("Half-kneeling Pallof press", "3 x 10 / side, 2 s pause", "Anti-rotation: obliques and deep core resist twisting so your swing rotates from hips and upper back, not the lower back"),
+  ck("Half-kneeling cable chop (high to low)", "2 x 10 / side, light and slow", "Rotational strength: obliques and hips, linking lower and upper body"),
+  ck("Open-book thoracic rotation", "2 x 8 / side", "Upper-back rotation, the mobility a full turn depends on"),
+  ck("90/90 hip switches", "2 x 8 / side", "Hip internal and external rotation for the backswing and follow-through")
 ];
 const golf2 = [
-  ck("Medicine ball rotational throw to wall (6-10 lb)", "3 x 5 / side, hips lead, reset between reps"),
-  ck("Cable low-to-high chop or landmine rotation", "3 x 8 / side, light"),
-  ck("Pallof press with walk-out", "2 x 8 / side"),
-  ck("Open-book rotations + 90/90 hip switches", "2 x 8 / side")
+  ck("Medicine ball rotational throw to wall (6-10 lb)", "3 x 5 / side, hips lead, reset between reps", "Rotational power: hips and obliques firing fast, like the downswing"),
+  ck("Cable low-to-high chop or landmine rotation", "3 x 8 / side, light", "Rotational strength through the hips, obliques and shoulders"),
+  ck("Pallof press with walk-out", "2 x 8 / side", "Anti-rotation core stability under a longer lever"),
+  ck("Open-book rotations + 90/90 hip switches", "2 x 8 / side", "Keeps upper-back and hip rotation moving freely")
 ];
-const coreA = [ck("Dead bug", "10 / side"), ck("Plank", "30-45 s"), ck("Ab wheel or body saw", "8-10")];
-const coreB = [ck("Pallof press", "10 / side"), ck("Side plank", "30 s / side"), ck("Bird dog", "8 / side")];
-const coreC = [ck("Hanging knee raise", "8-12"), ck("Hollow-body hold", "20-30 s"), ck("Suitcase carry", "30 m / side")];
+const coreA = [
+  ck("Dead bug", "10 / side", "Anti-extension: keeps the ribs down and protects the lower back"),
+  ck("Plank", "30-45 s", "Whole-core bracing, the base for heavy lifts"),
+  ck("Ab wheel or body saw", "8-10", "Harder anti-extension: abs and lats stop the lower back sagging")
+];
+const coreB = [
+  ck("Pallof press", "10 / side", "Anti-rotation: obliques and deep core"),
+  ck("Side plank", "30 s / side", "Lateral core (obliques, quadratus lumborum) and hip stability"),
+  ck("Bird dog", "8 / side", "Lower-back stability: spinal erectors and glutes working together")
+];
+const coreC = [
+  ck("Hanging knee raise", "8-12", "Lower abs and hip flexors, plus grip and shoulder hang"),
+  ck("Hollow-body hold", "20-30 s", "Abs and full-body tension, a pull-up and gymnastics base"),
+  ck("Suitcase carry", "30 m / side", "Lateral core: obliques resist leaning toward the weight, plus grip")
+];
+// After lifting: short static holds (30-45 s) for range of motion. Dynamic mobility lives in each lift day's warm-up.
 const stretch = [
-  ck("Hip flexors", "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side"),
-  ck("Hamstrings", "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side"),
-  ck("Glutes", "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side"),
-  ck("Thoracic spine (open books)", "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side", { skipWhen: "golf" }),
-  ck("Hip rotation (90/90)", "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side", { skipWhen: "golf" }),
-  ck("Lats", "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s"),
-  ck("Chest and front delts", "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side"),
-  ck("Forearm flexors and extensors", "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each. Golf elbow area"),
-  ck("Left shoulder extra", "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s")
+  ck("Hip flexors", "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side", "Front of the hips: tight from sitting, they tilt the pelvis and load the lower back"),
+  ck("Hamstrings", "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side", "Back of the thighs: hinging range and less pull on the lower back"),
+  ck("Glutes", "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side", "Hip rotation range for the golf swing and squat depth"),
+  ck("Lats", "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s", "Side of the back: overhead reach and a free shoulder"),
+  ck("Chest and front delts", "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side", "Opens a rounded-shoulder posture from pressing and desk time"),
+  ck("Forearm flexors and extensors", "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each", "Forearms and the elbow tendons: golfer's elbow area"),
+  ck("Left shoulder extra", "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s", "Your left shoulder sits lower than the right: restores even range")
 ];
 const home = [
-  ck("Pull-ups (grease the groove)", "4-6 single strict pull-ups spread through the day, never to failure"),
-  ck("Dead hang", "3 x 20-40 s, shoulder blades down, watch for hiking on the left"),
-  ck("Scapular pull-ups", "3 x 8"),
-  ck("Push-ups", "Tue: 3 x 10-15, Thu: 2 x 10-15"),
-  ck("Banded or side-lying hip abduction", "2 x 15 / side"),
-  ck("Copenhagen plank", "2 x 20 s / side"),
-  ck("Wall tibialis raise", "2 x 20"),
-  ck("Hollow-body hold", "2 x 20-30 s")
+  ck("Pull-ups (grease the groove)", "4-6 single strict pull-ups spread through the day, never to failure", "Builds pull-up strength through frequent easy reps without fatigue"),
+  ck("Dead hang", "3 x 20-40 s, shoulder blades down, watch for hiking on the left", "Grip, lats and shoulder decompression"),
+  ck("Scapular pull-ups", "3 x 8", "Shoulder-blade control, the first part of a strict pull-up"),
+  ck("Push-ups", "Tue: 3 x 10-15, Thu: 2 x 10-15", "Chest, triceps and front delts, plus a trunk that stays rigid"),
+  ck("Banded or side-lying hip abduction", "2 x 15 / side", "Glute medius: hip stability for squats, running and golf"),
+  ck("Copenhagen plank", "2 x 20 s / side", "Adductors and groin: hip and pelvis stability"),
+  ck("Wall tibialis raise", "2 x 20", "Shins: shock absorption for running"),
+  ck("Hollow-body hold", "2 x 20-30 s", "Abs and full-body tension")
 ];
 const preRound = [
-  ck("Easy walk or march", "2 min"),
-  ck("Open-book thoracic rotation", "6 / side"),
-  ck("90/90 hip switches", "6 / side"),
-  ck("Leg swings, front-back and side-to-side", "10 each"),
-  ck("Band pull-aparts", "15"),
-  ck("Arm circles and shoulder rolls", "10 each way"),
-  ck("Practice swings", "8 at half speed, then 5 at three-quarter speed")
+  ck("Easy walk or march", "2 min", "Raises body temperature before you swing"),
+  ck("Open-book thoracic rotation", "6 / side", "Upper-back rotation"),
+  ck("90/90 hip switches", "6 / side", "Hip rotation for the backswing"),
+  ck("Leg swings, front-back and side-to-side", "10 each", "Dynamic hip and hamstring range"),
+  ck("Band pull-aparts", "15", "Rear delts and upper back: posture and shoulder health"),
+  ck("Arm circles and shoulder rolls", "10 each way", "Warms the shoulder joints"),
+  ck("Practice swings", "8 at half speed, then 5 at three-quarter speed", "Grooves the swing before full speed")
 ];
+// Warm-ups before lifting (dynamic only; long static holds before lifting can blunt strength). Ticked off in the app.
+const cardio = ck("5 min easy cardio", "Bike, incline walk, or rower, light effort", "Raises body temperature and blood flow");
+const ramp = ck("Ramp-up sets on the first lift", "2-3 lighter sets, roughly half, 70% then 85% of your working weight. These are not logged", "Grooves the movement before the heavy sets");
+const extRot = ck("Band or cable external rotation", "2 x 12-15 / side", "Rotator cuff: keeps the shoulder stable for pressing, especially the left");
+const warmUpperA = [cardio, extRot, ck("Push-up plus", "2 x 5, easy. The extra push at the top spreads the shoulder blades", "Serratus anterior: holds the shoulder blade flat against your ribs"), ramp];
+const warmUpperB = [cardio, extRot, ck("Scapular pull-ups", "x 8", "Shoulder-blade control before pulling"), ck("Open-book thoracic rotation", "6 / side", "Upper-back rotation for rows and overhead work"), ramp];
+const warmLowerA = [cardio, ck("90/90 hip switches", "6 / side", "Hip rotation mobility before squatting"), ck("Bodyweight squats", "x 10, slow with a pause at the bottom", "Grooves squat depth and ankle and hip range"), ck("Leg swings, front-back and side-to-side", "10 each", "Dynamic hip and hamstring range"), ramp];
+const warmLowerB = [cardio, ck("Bodyweight hip hinges", "x 10, hands on hips, flat back", "Grooves the hinge pattern that protects the lower back"), ck("Glute bridges", "x 12, squeeze at the top", "Wakes up the glutes before deadlifts"), ck("Leg swings, front-back and side-to-side", "10 each", "Dynamic hip and hamstring range"), ramp];
+const warmTestUpper = [cardio, ck("Ramp up in 3-4 sets, then one hard set", "", "Prepares for the max-effort set")];
+const warmTestPull = [cardio, ck("Scapular pull-ups", "x 8, then ramp up", "Shoulder-blade control before pulling")];
 
 // ---- Runs ----------------------------------------------------------------
 const WU = "Warm up 10 min easy + 4 strides. ";
@@ -216,18 +238,18 @@ const lift = (name, focus, p1, p2, p3, warmup = []) => ({ type: "lift", name, fo
 const list = (name, focus, a, b = a, c = b) => ({ type: "checklist", name, focus, phases: { 1: a, 2: b, 3: c } });
 
 const sessions = {
-  upperA: lift("Upper A", "Push + shoulders", upperA1, upperA2, upperA3, ["5 min easy cardio", "Band or cable external rotation 2 x 12-15 / side", "Push-up plus 2 x 10", "Ramp-up sets on the first lift"]),
-  lowerA: lift("Lower A", "Squat pattern + stability", lowerA1, lowerA2, lowerA3, ["5 min easy cardio", "Bodyweight squats, hip openers", "Ramp-up sets on the first lift"]),
-  upperB: lift("Upper B", "Pull + arms", upperB1, upperB2, upperB2, ["5 min easy cardio", "Band or cable external rotation 2 x 12-15 / side", "Scapular pull-ups x 8"]),
-  lowerB: lift("Lower B", "Hinge + posterior chain", lowerB1, lowerB2, lowerB3, ["5 min easy cardio", "Bodyweight hip hinges, glute bridges", "Ramp-up sets on the first lift"]),
-  testUpper: lift("Test: Upper", "Rep-max test", testUpper, testUpper, testUpper, ["5 min easy cardio", "Ramp up in 3-4 sets, then one hard set"]),
-  testLower: lift("Test: Lower", "Rep-max test", testLower, testLower, testLower, ["5 min easy cardio", "Ramp up in 3-4 sets, then one hard set"]),
-  testPull: lift("Test: Pull", "Rep-max test", testPull, testPull, testPull, ["5 min easy cardio", "Scapular pull-ups x 8, ramp up"]),
+  upperA: lift("Upper A", "Push + shoulders", upperA1, upperA2, upperA3, warmUpperA),
+  lowerA: lift("Lower A", "Squat pattern + stability", lowerA1, lowerA2, lowerA3, warmLowerA),
+  upperB: lift("Upper B", "Pull + arms", upperB1, upperB2, upperB2, warmUpperB),
+  lowerB: lift("Lower B", "Hinge + posterior chain", lowerB1, lowerB2, lowerB3, warmLowerB),
+  testUpper: lift("Test: Upper", "Rep-max test", testUpper, testUpper, testUpper, warmTestUpper),
+  testLower: lift("Test: Lower", "Rep-max test", testLower, testLower, testLower, [cardio, ...warmLowerA.slice(1, 3), ramp]),
+  testPull: lift("Test: Pull", "Rep-max test", testPull, testPull, testPull, warmTestPull),
   golf: list("Golf block", "Rotation from your upper back and hips, not your lower back", golf1, golf2),
   coreA: list("Core A", "Anti-extension (2-3 rounds)", coreA),
   coreB: list("Core B", "Anti-rotation and lateral (2-3 rounds)", coreB),
   coreC: list("Core C", "Hanging and hollow (2-3 rounds)", coreC),
-  stretch: list("Stretch", "8-10 min", stretch),
+  stretch: list("Stretch", "About 7 min after lifting: one round, 30-45 s holds", stretch),
   home: list("Home block", "8-10 min", home),
   preRound: list("Pre-round warm-up", "5-8 min before you tee off", preRound),
   runTue: { type: "run", name: "Run (quality)", focus: "Tuesday", runKey: "tue" },
@@ -291,7 +313,7 @@ if (process.argv[3]) {
     let out = `## ${title}\n\n${extra}`;
     for (const k of ["upperA", "lowerA", "upperB", "lowerB"]) {
       const s = sessions[k];
-      out += `\n### ${s.name} (${s.focus.toLowerCase()})\nWarm-up: ${s.warmup.join("; ")}.\n\n${table(s.phases[phase])}\n`;
+      out += `\n### ${s.name} (${s.focus.toLowerCase()})\nWarm-up: ${s.warmup.map((w) => w.name).join("; ")}.\n\n${table(s.phases[phase])}\n`;
     }
     return out + "\n";
   };

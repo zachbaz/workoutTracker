@@ -63,7 +63,7 @@ Starting loads are guesses from your numbers. Adjust to hit the RIR. If a day ru
 Straight sets (plain numbers) are done one exercise at a time with full rest. Supersets (A1/A2, B1/B2) alternate the pair with about 60-75 s between exercises. There are at most 2 superset pairs per lift day.
 
 ### Upper A (push + shoulders)
-Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Push-up plus 2 x 10; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; Band or cable external rotation; Push-up plus; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Pu
 | B2 | Triceps rope pressdown | 3 x 10-12 |  |
 
 ### Lower A (squat pattern + stability)
-Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; 90/90 hip switches; Bodyweight squats; Leg swings, front-back and side-to-side; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -91,7 +91,7 @@ Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the 
 | B2 | Tibialis raise | 2 x 15-20 |  |
 
 ### Upper B (pull + arms)
-Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Scapular pull-ups x 8.
+Warm-up: 5 min easy cardio; Band or cable external rotation; Scapular pull-ups; Open-book thoracic rotation; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -107,7 +107,7 @@ Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Sc
 | 6 | Wrist flexion / extension | 2 x 15 | 3-4 s lowering. Elbow protection. |
 
 ### Lower B (hinge + posterior chain)
-Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; Bodyweight hip hinges; Glute bridges; Leg swings, front-back and side-to-side; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets o
 Barbell bench is optional on Upper A: if the elbow feels fine, swap the incline press for 2-3 moderate barbell sets of 8-10 (neutral or slightly wider grip). If the elbow complains, drop it.
 
 ### Upper A (push + shoulders)
-Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Push-up plus 2 x 10; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; Band or cable external rotation; Push-up plus; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -138,7 +138,7 @@ Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Pu
 | B2 | Triceps rope pressdown | 3 x 10-12 |  |
 
 ### Lower A (squat pattern + stability)
-Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; 90/90 hip switches; Bodyweight squats; Leg swings, front-back and side-to-side; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -153,7 +153,7 @@ Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the 
 | B2 | Tibialis raise | 2 x 15-20 |  |
 
 ### Upper B (pull + arms)
-Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Scapular pull-ups x 8.
+Warm-up: 5 min easy cardio; Band or cable external rotation; Scapular pull-ups; Open-book thoracic rotation; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -169,7 +169,7 @@ Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Sc
 | 6 | Wrist flexion / extension | 2 x 15 | 3-4 s lowering. |
 
 ### Lower B (hinge + posterior chain)
-Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; Bodyweight hip hinges; Glute bridges; Leg swings, front-back and side-to-side; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -185,7 +185,7 @@ Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets o
 Heavier main lifts than Phase 2: top sets at RIR 1-2, then 1-2 back-off sets about 10% lighter. Stay on the trap bar for deadlifts. Dips and support holds stay out until the left shoulder and elbow clearly feel fine. An optional curl and pressdown finisher is fine on Upper A, but if you add it, cut the incline press to 2 sets.
 
 ### Upper A (push + shoulders)
-Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Push-up plus 2 x 10; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; Band or cable external rotation; Push-up plus; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -200,7 +200,7 @@ Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Pu
 | B2 | Triceps rope pressdown | 3 x 10-12 |  |
 
 ### Lower A (squat pattern + stability)
-Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; 90/90 hip switches; Bodyweight squats; Leg swings, front-back and side-to-side; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -215,7 +215,7 @@ Warm-up: 5 min easy cardio; Bodyweight squats, hip openers; Ramp-up sets on the 
 | B2 | Tibialis raise | 2 x 15-20 |  |
 
 ### Upper B (pull + arms)
-Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Scapular pull-ups x 8.
+Warm-up: 5 min easy cardio; Band or cable external rotation; Scapular pull-ups; Open-book thoracic rotation; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|
@@ -231,7 +231,7 @@ Warm-up: 5 min easy cardio; Band or cable external rotation 2 x 12-15 / side; Sc
 | 6 | Wrist flexion / extension | 2 x 15 | 3-4 s lowering. |
 
 ### Lower B (hinge + posterior chain)
-Warm-up: 5 min easy cardio; Bodyweight hip hinges, glute bridges; Ramp-up sets on the first lift.
+Warm-up: 5 min easy cardio; Bodyweight hip hinges; Glute bridges; Leg swings, front-back and side-to-side; Ramp-up sets on the first lift.
 
 | # | Exercise | Sets x reps | Notes |
 |---|---|---|---|

@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "title": "12-Week Rebuild",
  "updated": "2026-12-19",
  "goals": "Recomp at ~205-210 lb, rebuild strength safely, 5K at ~9:00/mi, strict pull-ups.",
@@ -95,10 +95,26 @@
    "name": "Upper A",
    "focus": "Push + shoulders",
    "warmup": [
-    "5 min easy cardio",
-    "Band or cable external rotation 2 x 12-15 / side",
-    "Push-up plus 2 x 10",
-    "Ramp-up sets on the first lift"
+    {
+     "name": "5 min easy cardio",
+     "detail": "Bike, incline walk, or rower, light effort",
+     "why": "Raises body temperature and blood flow"
+    },
+    {
+     "name": "Band or cable external rotation",
+     "detail": "2 x 12-15 / side",
+     "why": "Rotator cuff: keeps the shoulder stable for pressing, especially the left"
+    },
+    {
+     "name": "Push-up plus",
+     "detail": "2 x 5, easy. The extra push at the top spreads the shoulder blades",
+     "why": "Serratus anterior: holds the shoulder blade flat against your ribs"
+    },
+    {
+     "name": "Ramp-up sets on the first lift",
+     "detail": "2-3 lighter sets, roughly half, 70% then 85% of your working weight. These are not logged",
+     "why": "Grooves the movement before the heavy sets"
+    }
    ],
    "phases": {
     "1": [
@@ -489,9 +505,31 @@
    "name": "Lower A",
    "focus": "Squat pattern + stability",
    "warmup": [
-    "5 min easy cardio",
-    "Bodyweight squats, hip openers",
-    "Ramp-up sets on the first lift"
+    {
+     "name": "5 min easy cardio",
+     "detail": "Bike, incline walk, or rower, light effort",
+     "why": "Raises body temperature and blood flow"
+    },
+    {
+     "name": "90/90 hip switches",
+     "detail": "6 / side",
+     "why": "Hip rotation mobility before squatting"
+    },
+    {
+     "name": "Bodyweight squats",
+     "detail": "x 10, slow with a pause at the bottom",
+     "why": "Grooves squat depth and ankle and hip range"
+    },
+    {
+     "name": "Leg swings, front-back and side-to-side",
+     "detail": "10 each",
+     "why": "Dynamic hip and hamstring range"
+    },
+    {
+     "name": "Ramp-up sets on the first lift",
+     "detail": "2-3 lighter sets, roughly half, 70% then 85% of your working weight. These are not logged",
+     "why": "Grooves the movement before the heavy sets"
+    }
    ],
    "phases": {
     "1": [
@@ -912,9 +950,31 @@
    "name": "Upper B",
    "focus": "Pull + arms",
    "warmup": [
-    "5 min easy cardio",
-    "Band or cable external rotation 2 x 12-15 / side",
-    "Scapular pull-ups x 8"
+    {
+     "name": "5 min easy cardio",
+     "detail": "Bike, incline walk, or rower, light effort",
+     "why": "Raises body temperature and blood flow"
+    },
+    {
+     "name": "Band or cable external rotation",
+     "detail": "2 x 12-15 / side",
+     "why": "Rotator cuff: keeps the shoulder stable for pressing, especially the left"
+    },
+    {
+     "name": "Scapular pull-ups",
+     "detail": "x 8",
+     "why": "Shoulder-blade control before pulling"
+    },
+    {
+     "name": "Open-book thoracic rotation",
+     "detail": "6 / side",
+     "why": "Upper-back rotation for rows and overhead work"
+    },
+    {
+     "name": "Ramp-up sets on the first lift",
+     "detail": "2-3 lighter sets, roughly half, 70% then 85% of your working weight. These are not logged",
+     "why": "Grooves the movement before the heavy sets"
+    }
    ],
    "phases": {
     "1": [
@@ -1380,9 +1440,31 @@
    "name": "Lower B",
    "focus": "Hinge + posterior chain",
    "warmup": [
-    "5 min easy cardio",
-    "Bodyweight hip hinges, glute bridges",
-    "Ramp-up sets on the first lift"
+    {
+     "name": "5 min easy cardio",
+     "detail": "Bike, incline walk, or rower, light effort",
+     "why": "Raises body temperature and blood flow"
+    },
+    {
+     "name": "Bodyweight hip hinges",
+     "detail": "x 10, hands on hips, flat back",
+     "why": "Grooves the hinge pattern that protects the lower back"
+    },
+    {
+     "name": "Glute bridges",
+     "detail": "x 12, squeeze at the top",
+     "why": "Wakes up the glutes before deadlifts"
+    },
+    {
+     "name": "Leg swings, front-back and side-to-side",
+     "detail": "10 each",
+     "why": "Dynamic hip and hamstring range"
+    },
+    {
+     "name": "Ramp-up sets on the first lift",
+     "detail": "2-3 lighter sets, roughly half, 70% then 85% of your working weight. These are not logged",
+     "why": "Grooves the movement before the heavy sets"
+    }
    ],
    "phases": {
     "1": [
@@ -1668,8 +1750,16 @@
    "name": "Test: Upper",
    "focus": "Rep-max test",
    "warmup": [
-    "5 min easy cardio",
-    "Ramp up in 3-4 sets, then one hard set"
+    {
+     "name": "5 min easy cardio",
+     "detail": "Bike, incline walk, or rower, light effort",
+     "why": "Raises body temperature and blood flow"
+    },
+    {
+     "name": "Ramp up in 3-4 sets, then one hard set",
+     "detail": "",
+     "why": "Prepares for the max-effort set"
+    }
    ],
    "phases": {
     "1": [
@@ -1775,8 +1865,26 @@
    "name": "Test: Lower",
    "focus": "Rep-max test",
    "warmup": [
-    "5 min easy cardio",
-    "Ramp up in 3-4 sets, then one hard set"
+    {
+     "name": "5 min easy cardio",
+     "detail": "Bike, incline walk, or rower, light effort",
+     "why": "Raises body temperature and blood flow"
+    },
+    {
+     "name": "90/90 hip switches",
+     "detail": "6 / side",
+     "why": "Hip rotation mobility before squatting"
+    },
+    {
+     "name": "Bodyweight squats",
+     "detail": "x 10, slow with a pause at the bottom",
+     "why": "Grooves squat depth and ankle and hip range"
+    },
+    {
+     "name": "Ramp-up sets on the first lift",
+     "detail": "2-3 lighter sets, roughly half, 70% then 85% of your working weight. These are not logged",
+     "why": "Grooves the movement before the heavy sets"
+    }
    ],
    "phases": {
     "1": [
@@ -1882,8 +1990,16 @@
    "name": "Test: Pull",
    "focus": "Rep-max test",
    "warmup": [
-    "5 min easy cardio",
-    "Scapular pull-ups x 8, ramp up"
+    {
+     "name": "5 min easy cardio",
+     "detail": "Bike, incline walk, or rower, light effort",
+     "why": "Raises body temperature and blood flow"
+    },
+    {
+     "name": "Scapular pull-ups",
+     "detail": "x 8, then ramp up",
+     "why": "Shoulder-blade control before pulling"
+    }
    ],
    "phases": {
     "1": [
@@ -1992,55 +2108,67 @@
     "1": [
      {
       "name": "Half-kneeling Pallof press",
-      "detail": "3 x 10 / side, 2 s pause"
+      "detail": "3 x 10 / side, 2 s pause",
+      "why": "Anti-rotation: obliques and deep core resist twisting so your swing rotates from hips and upper back, not the lower back"
      },
      {
       "name": "Half-kneeling cable chop (high to low)",
-      "detail": "2 x 10 / side, light and slow"
+      "detail": "2 x 10 / side, light and slow",
+      "why": "Rotational strength: obliques and hips, linking lower and upper body"
      },
      {
       "name": "Open-book thoracic rotation",
-      "detail": "2 x 8 / side"
+      "detail": "2 x 8 / side",
+      "why": "Upper-back rotation, the mobility a full turn depends on"
      },
      {
       "name": "90/90 hip switches",
-      "detail": "2 x 8 / side"
+      "detail": "2 x 8 / side",
+      "why": "Hip internal and external rotation for the backswing and follow-through"
      }
     ],
     "2": [
      {
       "name": "Medicine ball rotational throw to wall (6-10 lb)",
-      "detail": "3 x 5 / side, hips lead, reset between reps"
+      "detail": "3 x 5 / side, hips lead, reset between reps",
+      "why": "Rotational power: hips and obliques firing fast, like the downswing"
      },
      {
       "name": "Cable low-to-high chop or landmine rotation",
-      "detail": "3 x 8 / side, light"
+      "detail": "3 x 8 / side, light",
+      "why": "Rotational strength through the hips, obliques and shoulders"
      },
      {
       "name": "Pallof press with walk-out",
-      "detail": "2 x 8 / side"
+      "detail": "2 x 8 / side",
+      "why": "Anti-rotation core stability under a longer lever"
      },
      {
       "name": "Open-book rotations + 90/90 hip switches",
-      "detail": "2 x 8 / side"
+      "detail": "2 x 8 / side",
+      "why": "Keeps upper-back and hip rotation moving freely"
      }
     ],
     "3": [
      {
       "name": "Medicine ball rotational throw to wall (6-10 lb)",
-      "detail": "3 x 5 / side, hips lead, reset between reps"
+      "detail": "3 x 5 / side, hips lead, reset between reps",
+      "why": "Rotational power: hips and obliques firing fast, like the downswing"
      },
      {
       "name": "Cable low-to-high chop or landmine rotation",
-      "detail": "3 x 8 / side, light"
+      "detail": "3 x 8 / side, light",
+      "why": "Rotational strength through the hips, obliques and shoulders"
      },
      {
       "name": "Pallof press with walk-out",
-      "detail": "2 x 8 / side"
+      "detail": "2 x 8 / side",
+      "why": "Anti-rotation core stability under a longer lever"
      },
      {
       "name": "Open-book rotations + 90/90 hip switches",
-      "detail": "2 x 8 / side"
+      "detail": "2 x 8 / side",
+      "why": "Keeps upper-back and hip rotation moving freely"
      }
     ]
    }
@@ -2053,43 +2181,52 @@
     "1": [
      {
       "name": "Dead bug",
-      "detail": "10 / side"
+      "detail": "10 / side",
+      "why": "Anti-extension: keeps the ribs down and protects the lower back"
      },
      {
       "name": "Plank",
-      "detail": "30-45 s"
+      "detail": "30-45 s",
+      "why": "Whole-core bracing, the base for heavy lifts"
      },
      {
       "name": "Ab wheel or body saw",
-      "detail": "8-10"
+      "detail": "8-10",
+      "why": "Harder anti-extension: abs and lats stop the lower back sagging"
      }
     ],
     "2": [
      {
       "name": "Dead bug",
-      "detail": "10 / side"
+      "detail": "10 / side",
+      "why": "Anti-extension: keeps the ribs down and protects the lower back"
      },
      {
       "name": "Plank",
-      "detail": "30-45 s"
+      "detail": "30-45 s",
+      "why": "Whole-core bracing, the base for heavy lifts"
      },
      {
       "name": "Ab wheel or body saw",
-      "detail": "8-10"
+      "detail": "8-10",
+      "why": "Harder anti-extension: abs and lats stop the lower back sagging"
      }
     ],
     "3": [
      {
       "name": "Dead bug",
-      "detail": "10 / side"
+      "detail": "10 / side",
+      "why": "Anti-extension: keeps the ribs down and protects the lower back"
      },
      {
       "name": "Plank",
-      "detail": "30-45 s"
+      "detail": "30-45 s",
+      "why": "Whole-core bracing, the base for heavy lifts"
      },
      {
       "name": "Ab wheel or body saw",
-      "detail": "8-10"
+      "detail": "8-10",
+      "why": "Harder anti-extension: abs and lats stop the lower back sagging"
      }
     ]
    }
@@ -2102,43 +2239,52 @@
     "1": [
      {
       "name": "Pallof press",
-      "detail": "10 / side"
+      "detail": "10 / side",
+      "why": "Anti-rotation: obliques and deep core"
      },
      {
       "name": "Side plank",
-      "detail": "30 s / side"
+      "detail": "30 s / side",
+      "why": "Lateral core (obliques, quadratus lumborum) and hip stability"
      },
      {
       "name": "Bird dog",
-      "detail": "8 / side"
+      "detail": "8 / side",
+      "why": "Lower-back stability: spinal erectors and glutes working together"
      }
     ],
     "2": [
      {
       "name": "Pallof press",
-      "detail": "10 / side"
+      "detail": "10 / side",
+      "why": "Anti-rotation: obliques and deep core"
      },
      {
       "name": "Side plank",
-      "detail": "30 s / side"
+      "detail": "30 s / side",
+      "why": "Lateral core (obliques, quadratus lumborum) and hip stability"
      },
      {
       "name": "Bird dog",
-      "detail": "8 / side"
+      "detail": "8 / side",
+      "why": "Lower-back stability: spinal erectors and glutes working together"
      }
     ],
     "3": [
      {
       "name": "Pallof press",
-      "detail": "10 / side"
+      "detail": "10 / side",
+      "why": "Anti-rotation: obliques and deep core"
      },
      {
       "name": "Side plank",
-      "detail": "30 s / side"
+      "detail": "30 s / side",
+      "why": "Lateral core (obliques, quadratus lumborum) and hip stability"
      },
      {
       "name": "Bird dog",
-      "detail": "8 / side"
+      "detail": "8 / side",
+      "why": "Lower-back stability: spinal erectors and glutes working together"
      }
     ]
    }
@@ -2151,43 +2297,52 @@
     "1": [
      {
       "name": "Hanging knee raise",
-      "detail": "8-12"
+      "detail": "8-12",
+      "why": "Lower abs and hip flexors, plus grip and shoulder hang"
      },
      {
       "name": "Hollow-body hold",
-      "detail": "20-30 s"
+      "detail": "20-30 s",
+      "why": "Abs and full-body tension, a pull-up and gymnastics base"
      },
      {
       "name": "Suitcase carry",
-      "detail": "30 m / side"
+      "detail": "30 m / side",
+      "why": "Lateral core: obliques resist leaning toward the weight, plus grip"
      }
     ],
     "2": [
      {
       "name": "Hanging knee raise",
-      "detail": "8-12"
+      "detail": "8-12",
+      "why": "Lower abs and hip flexors, plus grip and shoulder hang"
      },
      {
       "name": "Hollow-body hold",
-      "detail": "20-30 s"
+      "detail": "20-30 s",
+      "why": "Abs and full-body tension, a pull-up and gymnastics base"
      },
      {
       "name": "Suitcase carry",
-      "detail": "30 m / side"
+      "detail": "30 m / side",
+      "why": "Lateral core: obliques resist leaning toward the weight, plus grip"
      }
     ],
     "3": [
      {
       "name": "Hanging knee raise",
-      "detail": "8-12"
+      "detail": "8-12",
+      "why": "Lower abs and hip flexors, plus grip and shoulder hang"
      },
      {
       "name": "Hollow-body hold",
-      "detail": "20-30 s"
+      "detail": "20-30 s",
+      "why": "Abs and full-body tension, a pull-up and gymnastics base"
      },
      {
       "name": "Suitcase carry",
-      "detail": "30 m / side"
+      "detail": "30 m / side",
+      "why": "Lateral core: obliques resist leaning toward the weight, plus grip"
      }
     ]
    }
@@ -2195,126 +2350,117 @@
   "stretch": {
    "type": "checklist",
    "name": "Stretch",
-   "focus": "8-10 min",
+   "focus": "About 7 min after lifting: one round, 30-45 s holds",
    "phases": {
     "1": [
      {
       "name": "Hip flexors",
-      "detail": "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side"
+      "detail": "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side",
+      "why": "Front of the hips: tight from sitting, they tilt the pelvis and load the lower back"
      },
      {
       "name": "Hamstrings",
-      "detail": "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side"
+      "detail": "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side",
+      "why": "Back of the thighs: hinging range and less pull on the lower back"
      },
      {
       "name": "Glutes",
-      "detail": "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side"
-     },
-     {
-      "name": "Thoracic spine (open books)",
-      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side",
-      "skipWhen": "golf"
-     },
-     {
-      "name": "Hip rotation (90/90)",
-      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side",
-      "skipWhen": "golf"
+      "detail": "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side",
+      "why": "Hip rotation range for the golf swing and squat depth"
      },
      {
       "name": "Lats",
-      "detail": "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s"
+      "detail": "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s",
+      "why": "Side of the back: overhead reach and a free shoulder"
      },
      {
       "name": "Chest and front delts",
-      "detail": "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side"
+      "detail": "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side",
+      "why": "Opens a rounded-shoulder posture from pressing and desk time"
      },
      {
       "name": "Forearm flexors and extensors",
-      "detail": "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each. Golf elbow area"
+      "detail": "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each",
+      "why": "Forearms and the elbow tendons: golfer's elbow area"
      },
      {
       "name": "Left shoulder extra",
-      "detail": "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s"
+      "detail": "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s",
+      "why": "Your left shoulder sits lower than the right: restores even range"
      }
     ],
     "2": [
      {
       "name": "Hip flexors",
-      "detail": "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side"
+      "detail": "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side",
+      "why": "Front of the hips: tight from sitting, they tilt the pelvis and load the lower back"
      },
      {
       "name": "Hamstrings",
-      "detail": "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side"
+      "detail": "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side",
+      "why": "Back of the thighs: hinging range and less pull on the lower back"
      },
      {
       "name": "Glutes",
-      "detail": "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side"
-     },
-     {
-      "name": "Thoracic spine (open books)",
-      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side",
-      "skipWhen": "golf"
-     },
-     {
-      "name": "Hip rotation (90/90)",
-      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side",
-      "skipWhen": "golf"
+      "detail": "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side",
+      "why": "Hip rotation range for the golf swing and squat depth"
      },
      {
       "name": "Lats",
-      "detail": "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s"
+      "detail": "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s",
+      "why": "Side of the back: overhead reach and a free shoulder"
      },
      {
       "name": "Chest and front delts",
-      "detail": "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side"
+      "detail": "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side",
+      "why": "Opens a rounded-shoulder posture from pressing and desk time"
      },
      {
       "name": "Forearm flexors and extensors",
-      "detail": "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each. Golf elbow area"
+      "detail": "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each",
+      "why": "Forearms and the elbow tendons: golfer's elbow area"
      },
      {
       "name": "Left shoulder extra",
-      "detail": "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s"
+      "detail": "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s",
+      "why": "Your left shoulder sits lower than the right: restores even range"
      }
     ],
     "3": [
      {
       "name": "Hip flexors",
-      "detail": "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side"
+      "detail": "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side",
+      "why": "Front of the hips: tight from sitting, they tilt the pelvis and load the lower back"
      },
      {
       "name": "Hamstrings",
-      "detail": "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side"
+      "detail": "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side",
+      "why": "Back of the thighs: hinging range and less pull on the lower back"
      },
      {
       "name": "Glutes",
-      "detail": "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side"
-     },
-     {
-      "name": "Thoracic spine (open books)",
-      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side",
-      "skipWhen": "golf"
-     },
-     {
-      "name": "Hip rotation (90/90)",
-      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side",
-      "skipWhen": "golf"
+      "detail": "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side",
+      "why": "Hip rotation range for the golf swing and squat depth"
      },
      {
       "name": "Lats",
-      "detail": "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s"
+      "detail": "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s",
+      "why": "Side of the back: overhead reach and a free shoulder"
      },
      {
       "name": "Chest and front delts",
-      "detail": "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side"
+      "detail": "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side",
+      "why": "Opens a rounded-shoulder posture from pressing and desk time"
      },
      {
       "name": "Forearm flexors and extensors",
-      "detail": "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each. Golf elbow area"
+      "detail": "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each",
+      "why": "Forearms and the elbow tendons: golfer's elbow area"
      },
      {
       "name": "Left shoulder extra",
-      "detail": "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s"
+      "detail": "Cross-body arm stretch, wall slides, or band-assisted shoulder opener. Gentle, no pinching. 30 s",
+      "why": "Your left shoulder sits lower than the right: restores even range"
      }
     ]
    }
@@ -2327,103 +2473,127 @@
     "1": [
      {
       "name": "Pull-ups (grease the groove)",
-      "detail": "4-6 single strict pull-ups spread through the day, never to failure"
+      "detail": "4-6 single strict pull-ups spread through the day, never to failure",
+      "why": "Builds pull-up strength through frequent easy reps without fatigue"
      },
      {
       "name": "Dead hang",
-      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left"
+      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left",
+      "why": "Grip, lats and shoulder decompression"
      },
      {
       "name": "Scapular pull-ups",
-      "detail": "3 x 8"
+      "detail": "3 x 8",
+      "why": "Shoulder-blade control, the first part of a strict pull-up"
      },
      {
       "name": "Push-ups",
-      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15"
+      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15",
+      "why": "Chest, triceps and front delts, plus a trunk that stays rigid"
      },
      {
       "name": "Banded or side-lying hip abduction",
-      "detail": "2 x 15 / side"
+      "detail": "2 x 15 / side",
+      "why": "Glute medius: hip stability for squats, running and golf"
      },
      {
       "name": "Copenhagen plank",
-      "detail": "2 x 20 s / side"
+      "detail": "2 x 20 s / side",
+      "why": "Adductors and groin: hip and pelvis stability"
      },
      {
       "name": "Wall tibialis raise",
-      "detail": "2 x 20"
+      "detail": "2 x 20",
+      "why": "Shins: shock absorption for running"
      },
      {
       "name": "Hollow-body hold",
-      "detail": "2 x 20-30 s"
+      "detail": "2 x 20-30 s",
+      "why": "Abs and full-body tension"
      }
     ],
     "2": [
      {
       "name": "Pull-ups (grease the groove)",
-      "detail": "4-6 single strict pull-ups spread through the day, never to failure"
+      "detail": "4-6 single strict pull-ups spread through the day, never to failure",
+      "why": "Builds pull-up strength through frequent easy reps without fatigue"
      },
      {
       "name": "Dead hang",
-      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left"
+      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left",
+      "why": "Grip, lats and shoulder decompression"
      },
      {
       "name": "Scapular pull-ups",
-      "detail": "3 x 8"
+      "detail": "3 x 8",
+      "why": "Shoulder-blade control, the first part of a strict pull-up"
      },
      {
       "name": "Push-ups",
-      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15"
+      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15",
+      "why": "Chest, triceps and front delts, plus a trunk that stays rigid"
      },
      {
       "name": "Banded or side-lying hip abduction",
-      "detail": "2 x 15 / side"
+      "detail": "2 x 15 / side",
+      "why": "Glute medius: hip stability for squats, running and golf"
      },
      {
       "name": "Copenhagen plank",
-      "detail": "2 x 20 s / side"
+      "detail": "2 x 20 s / side",
+      "why": "Adductors and groin: hip and pelvis stability"
      },
      {
       "name": "Wall tibialis raise",
-      "detail": "2 x 20"
+      "detail": "2 x 20",
+      "why": "Shins: shock absorption for running"
      },
      {
       "name": "Hollow-body hold",
-      "detail": "2 x 20-30 s"
+      "detail": "2 x 20-30 s",
+      "why": "Abs and full-body tension"
      }
     ],
     "3": [
      {
       "name": "Pull-ups (grease the groove)",
-      "detail": "4-6 single strict pull-ups spread through the day, never to failure"
+      "detail": "4-6 single strict pull-ups spread through the day, never to failure",
+      "why": "Builds pull-up strength through frequent easy reps without fatigue"
      },
      {
       "name": "Dead hang",
-      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left"
+      "detail": "3 x 20-40 s, shoulder blades down, watch for hiking on the left",
+      "why": "Grip, lats and shoulder decompression"
      },
      {
       "name": "Scapular pull-ups",
-      "detail": "3 x 8"
+      "detail": "3 x 8",
+      "why": "Shoulder-blade control, the first part of a strict pull-up"
      },
      {
       "name": "Push-ups",
-      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15"
+      "detail": "Tue: 3 x 10-15, Thu: 2 x 10-15",
+      "why": "Chest, triceps and front delts, plus a trunk that stays rigid"
      },
      {
       "name": "Banded or side-lying hip abduction",
-      "detail": "2 x 15 / side"
+      "detail": "2 x 15 / side",
+      "why": "Glute medius: hip stability for squats, running and golf"
      },
      {
       "name": "Copenhagen plank",
-      "detail": "2 x 20 s / side"
+      "detail": "2 x 20 s / side",
+      "why": "Adductors and groin: hip and pelvis stability"
      },
      {
       "name": "Wall tibialis raise",
-      "detail": "2 x 20"
+      "detail": "2 x 20",
+      "why": "Shins: shock absorption for running"
      },
      {
       "name": "Hollow-body hold",
-      "detail": "2 x 20-30 s"
+      "detail": "2 x 20-30 s",
+      "why": "Abs and full-body tension"
      }
     ]
    }
@@ -2436,91 +2606,112 @@
     "1": [
      {
       "name": "Easy walk or march",
-      "detail": "2 min"
+      "detail": "2 min",
+      "why": "Raises body temperature before you swing"
      },
      {
       "name": "Open-book thoracic rotation",
-      "detail": "6 / side"
+      "detail": "6 / side",
+      "why": "Upper-back rotation"
      },
      {
       "name": "90/90 hip switches",
-      "detail": "6 / side"
+      "detail": "6 / side",
+      "why": "Hip rotation for the backswing"
      },
      {
       "name": "Leg swings, front-back and side-to-side",
-      "detail": "10 each"
+      "detail": "10 each",
+      "why": "Dynamic hip and hamstring range"
      },
      {
       "name": "Band pull-aparts",
-      "detail": "15"
+      "detail": "15",
+      "why": "Rear delts and upper back: posture and shoulder health"
      },
      {
       "name": "Arm circles and shoulder rolls",
-      "detail": "10 each way"
+      "detail": "10 each way",
+      "why": "Warms the shoulder joints"
      },
      {
       "name": "Practice swings",
-      "detail": "8 at half speed, then 5 at three-quarter speed"
+      "detail": "8 at half speed, then 5 at three-quarter speed",
+      "why": "Grooves the swing before full speed"
      }
     ],
     "2": [
      {
       "name": "Easy walk or march",
-      "detail": "2 min"
+      "detail": "2 min",
+      "why": "Raises body temperature before you swing"
      },
      {
       "name": "Open-book thoracic rotation",
-      "detail": "6 / side"
+      "detail": "6 / side",
+      "why": "Upper-back rotation"
      },
      {
       "name": "90/90 hip switches",
-      "detail": "6 / side"
+      "detail": "6 / side",
+      "why": "Hip rotation for the backswing"
      },
      {
       "name": "Leg swings, front-back and side-to-side",
-      "detail": "10 each"
+      "detail": "10 each",
+      "why": "Dynamic hip and hamstring range"
      },
      {
       "name": "Band pull-aparts",
-      "detail": "15"
+      "detail": "15",
+      "why": "Rear delts and upper back: posture and shoulder health"
      },
      {
       "name": "Arm circles and shoulder rolls",
-      "detail": "10 each way"
+      "detail": "10 each way",
+      "why": "Warms the shoulder joints"
      },
      {
       "name": "Practice swings",
-      "detail": "8 at half speed, then 5 at three-quarter speed"
+      "detail": "8 at half speed, then 5 at three-quarter speed",
+      "why": "Grooves the swing before full speed"
      }
     ],
     "3": [
      {
       "name": "Easy walk or march",
-      "detail": "2 min"
+      "detail": "2 min",
+      "why": "Raises body temperature before you swing"
      },
      {
       "name": "Open-book thoracic rotation",
-      "detail": "6 / side"
+      "detail": "6 / side",
+      "why": "Upper-back rotation"
      },
      {
       "name": "90/90 hip switches",
-      "detail": "6 / side"
+      "detail": "6 / side",
+      "why": "Hip rotation for the backswing"
      },
      {
       "name": "Leg swings, front-back and side-to-side",
-      "detail": "10 each"
+      "detail": "10 each",
+      "why": "Dynamic hip and hamstring range"
      },
      {
       "name": "Band pull-aparts",
-      "detail": "15"
+      "detail": "15",
+      "why": "Rear delts and upper back: posture and shoulder health"
      },
      {
       "name": "Arm circles and shoulder rolls",
-      "detail": "10 each way"
+      "detail": "10 each way",
+      "why": "Warms the shoulder joints"
      },
      {
       "name": "Practice swings",
-      "detail": "8 at half speed, then 5 at three-quarter speed"
+      "detail": "8 at half speed, then 5 at three-quarter speed",
+      "why": "Grooves the swing before full speed"
      }
     ]
    }

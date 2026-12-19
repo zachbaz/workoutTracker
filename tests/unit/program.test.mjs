@@ -114,8 +114,33 @@ test("checklists and runs are well formed", () => {
   for (const w of [1, 5, 9]) assert.ok(program.runs.tue[w], `tue run week ${w}`);
 });
 
-test("stretch items that the golf block already covers are marked to skip on golf days", () => {
-  const skipped = program.sessions.stretch.phases[1].filter((i) => i.skipWhen === "golf").map((i) => i.name);
-  assert.deepEqual(skipped, ["Thoracic spine (open books)", "Hip rotation (90/90)"]);
-  for (const i of program.sessions.stretch.phases[1]) if (i.skipWhen) assert.ok(program.sessions[i.skipWhen], i.name);
+test("every checklist item says what it is for", () => {
+  for (const k of ["golf", "coreA", "coreB", "coreC", "stretch", "home", "preRound"]) {
+    for (const list of Object.values(program.sessions[k].phases)) for (const it of list) assert.ok(it.why && it.why.length > 10, `${k}: ${it.name} needs a purpose`);
+  }
+});
+
+test("lift warm-ups are tickable items with a purpose, and the push-up plus stays light", () => {
+  for (const [key, s] of lifts) {
+    assert.ok(s.warmup.length >= 2, key);
+    for (const w of s.warmup) { assert.equal(typeof w, "object", key); assert.ok(w.name, key); }
+  }
+  for (const k of ["upperA", "upperB", "lowerA", "lowerB"]) for (const w of program.sessions[k].warmup) assert.ok(w.why, `${k}: ${w.name}`);
+  const pp = program.sessions.upperA.warmup.find((w) => /push-up plus/i.test(w.name));
+  assert.match(pp.detail, /2 x 5/);
+});
+
+test("the stretch block is short enough to finish in about 7 minutes (at most 7 stretches, 30-45 s holds)", () => {
+  const list = program.sessions.stretch.phases[1];
+  assert.ok(list.length <= 7, `${list.length} stretches`);
+  assert.match(program.sessions.stretch.focus, /7 min/);
+  for (const it of list) assert.match(it.detail, /\d+(-\d+)? s/, it.name);
+});
+
+test("dynamic mobility (open books, 90/90, leg swings) is in the warm-ups, not the post-lift stretch list", () => {
+  const stretchNames = program.sessions.stretch.phases[1].map((i) => i.name).join("|");
+  assert.doesNotMatch(stretchNames, /open books|90\/90/i);
+  const warmNames = ["upperB", "lowerA"].flatMap((k) => program.sessions[k].warmup.map((w) => w.name)).join("|");
+  assert.match(warmNames, /thoracic/i);
+  assert.match(warmNames, /90\/90/);
 });

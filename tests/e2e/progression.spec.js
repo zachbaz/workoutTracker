@@ -78,6 +78,40 @@ test.describe("weight suggestions", () => {
     });
   });
 
+  test.describe("weight dropped within the session (45 / 35 / 25)", () => {
+    test.use({ seed: log1([[W, 10], [W - 10, 10], [W - 20, 10]], "Had to go down in weight") });
+    test("anchors to the middle weight instead of the first set", async ({ page }) => {
+      await open(page, `#/s/${D.upperA2}/upperA`);
+      await expect(sugg(page)).toContainText(`Today: ${W - 10} lb`);
+      await expect(sugg(page)).not.toContainText(`Today: ${W} lb`);
+    });
+  });
+
+  test.describe("most sets done at a lighter weight than the first (7.5 / 2.5 / 2.5)", () => {
+    test.use({ seed: { logs: { [`${D.upperA}_upperA`]: liftLog(D.upperA, "upperA", 1, [{ id: "lat-raise", reps: [12, 15], sets: [[7.5, 8], [2.5, 12], [2.5, 10]] }]) } } });
+    test("uses the weight most sets were done at", async ({ page }) => {
+      await open(page, `#/s/${D.upperA2}/upperA`);
+      await expect(page.locator('.ex[data-ex="lat-raise"] .sugg')).toContainText("Today: 2.5 lb");
+    });
+  });
+
+  test.describe("rising weights still use the heaviest set", () => {
+    test.use({ seed: log1([[W - 10, 10], [W, 10], [W + 5, 10]]) });
+    test("keeps the old behaviour", async ({ page }) => {
+      await open(page, `#/s/${D.upperA2}/upperA`);
+      await expect(sugg(page)).toContainText(`Today: ${W + 5} lb`);
+    });
+  });
+
+  test.describe("a too-heavy note", () => {
+    test.use({ seed: log1([[W, 9], [W, 8], [W, 8]], "that was too heavy, form broke down") });
+    test("holds the weight", async ({ page }) => {
+      await open(page, `#/s/${D.upperA2}/upperA`);
+      await expect(sugg(page)).toContainText(`Today: ${W} lb`);
+      await expect(sugg(page)).toContainText("too heavy");
+    });
+  });
+
   test("a fresh bodyweight exercise asks you to beat your reps rather than showing a weight", async ({ page }) => {
     const bw = Object.values(program.sessions).filter((s) => s.type === "lift").flatMap((s) => s.phases[1]).find((e) => e.kind === "bw");
     test.skip(!bw, "no bodyweight exercise in the plan");
