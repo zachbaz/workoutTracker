@@ -1,7 +1,7 @@
 {
- "version": 3,
+ "version": 4,
  "title": "12-Week Rebuild",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "goals": "Recomp at ~205-210 lb, rebuild strength safely, 5K at ~9:00/mi, strict pull-ups.",
  "weeks": [
   {
@@ -2212,11 +2212,13 @@
      },
      {
       "name": "Thoracic spine (open books)",
-      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side"
+      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side",
+      "skipWhen": "golf"
      },
      {
       "name": "Hip rotation (90/90)",
-      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side"
+      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side",
+      "skipWhen": "golf"
      },
      {
       "name": "Lats",
@@ -2250,11 +2252,13 @@
      },
      {
       "name": "Thoracic spine (open books)",
-      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side"
+      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side",
+      "skipWhen": "golf"
      },
      {
       "name": "Hip rotation (90/90)",
-      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side"
+      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side",
+      "skipWhen": "golf"
      },
      {
       "name": "Lats",
@@ -2288,11 +2292,13 @@
      },
      {
       "name": "Thoracic spine (open books)",
-      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side"
+      "detail": "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side",
+      "skipWhen": "golf"
      },
      {
       "name": "Hip rotation (90/90)",
-      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side"
+      "detail": "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side",
+      "skipWhen": "golf"
      },
      {
       "name": "Lats",

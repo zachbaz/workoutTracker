@@ -110,7 +110,7 @@ test.describe("logging a lift session", () => {
 
 test.describe("checklists", () => {
   test("stretch list shows a few suggestions under every stretch", async ({ page }) => {
-    await open(page, `#/s/${D.upperA}/stretch`);
+    await open(page, `#/s/${D.lowerA}/stretch`);
     const items = page.locator(".check");
     expect(await items.count()).toBe(program.sessions.stretch.phases[1].length);
     for (let i = 0; i < (await items.count()); i++) {
@@ -162,5 +162,69 @@ test.describe("runs", () => {
     await open(page, `#/s/${D.runTue}/runTue`);
     await page.locator("#rtime").fill("30:00");
     await expect(page.locator("#pace")).toHaveText("");
+  });
+});
+
+test.describe("dev notes: weight carry-over", () => {
+  test("changing a set's weight updates the sets still to do, but not logged ones", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/upperA`);
+    const w = page.locator('.ex[data-ex="db-bench"] .set .w');
+    const r = page.locator('.ex[data-ex="db-bench"] .set .r');
+    await w.nth(0).fill("50");
+    await r.nth(0).fill("10");
+    await expect(w.nth(1)).toHaveValue("50");
+    await expect(w.nth(2)).toHaveValue("50");
+    await r.nth(1).fill("9"); // set 2 is now logged
+    await w.nth(0).fill("55");
+    await expect(w.nth(1)).toHaveValue("50"); // logged set keeps its weight
+    await expect(w.nth(2)).toHaveValue("55"); // remaining set follows
+    await page.reload();
+    await expect(w.nth(2)).toHaveValue("55");
+  });
+
+  test("it only carries forward, never back, and stays within that exercise", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/upperA`);
+    const bw = page.locator('.ex[data-ex="db-bench"] .set .w');
+    const row = page.locator('.ex[data-ex="sa-cable-row"] .set .w');
+    const rowBefore = await row.nth(0).inputValue();
+    await bw.nth(1).fill("52.5");
+    await expect(bw.nth(2)).toHaveValue("52.5");
+    await expect(bw.nth(0)).toHaveValue("45");
+    await expect(row.nth(0)).toHaveValue(rowBefore);
+  });
+});
+
+test.describe("dev notes: stretch no longer repeats the golf block", () => {
+  test("on a day with the golf block, open books and 90/90 are left out of the stretch list", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/stretch`);
+    const names = await page.locator(".check").evaluateAll((els) => els.map((e) => e.dataset.name));
+    expect(names).not.toContain("Thoracic spine (open books)");
+    expect(names).not.toContain("Hip rotation (90/90)");
+    expect(names).toContain("Hip flexors");
+    await expect(page.locator(".check")).toHaveCount(program.sessions.stretch.phases[1].length - 2);
+  });
+
+  test("on other days the full stretch list is shown", async ({ page }) => {
+    await open(page, `#/s/${D.lowerA}/stretch`);
+    await expect(page.locator(".check")).toHaveCount(program.sessions.stretch.phases[1].length);
+    await expect(page.locator(".check", { hasText: "Thoracic spine" })).toBeVisible();
+  });
+
+  test("the day card counts only the items shown that day", async ({ page }) => {
+    await open(page, `#/s/${D.upperA}/stretch`);
+    await page.locator(".check").first().locator("input").check();
+    await page.locator("a.back").click();
+    await expect(page.locator("a.card.session", { hasText: "Stretch" })).toContainText(`1/${program.sessions.stretch.phases[1].length - 2} done`);
+  });
+
+  test("an older log made with the full list still shows its ticks", async ({ page }) => {
+    const items = program.sessions.stretch.phases[1].map((i, n) => ({ name: i.name, done: n < 3 }));
+    await page.addInitScript(([k, id, items, date]) => {
+      localStorage.setItem(k, JSON.stringify({ settings: { startDate: "2026-12-18" }, logs: { [id]: { id, date, week: 1, key: "stretch", name: "Stretch", type: "checklist", note: "", done: true, updatedAt: "2026-12-18T10:00:00.000Z", items } } }));
+    }, ["workoutTracker.v1", `${D.upperA}_stretch`, items, D.upperA]);
+    await open(page, `#/s/${D.upperA}/stretch`);
+    await expect(page.locator(".check input:checked")).toHaveCount(3);
+    await page.locator(".check").nth(4).locator("input").check();
+    await expect(page.locator(".check input:checked")).toHaveCount(4);
   });
 });

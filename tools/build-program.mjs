@@ -3,7 +3,7 @@
 // Tags: plain numbers are straight sets. A1/A2, B1/B2 are supersets (alternate the pair). Max 2 pairs per lift day.
 import { writeFileSync, readFileSync } from "node:fs";
 
-const PROGRAM_VERSION = 3;
+const PROGRAM_VERSION = 4;
 
 // ---- helpers -------------------------------------------------------------
 // ex(id, name, tag, sets, lo, hi, opts)
@@ -119,7 +119,7 @@ const testPull = [
 ];
 
 // ---- Checklists ----------------------------------------------------------
-const ck = (name, detail = "") => ({ name, detail });
+const ck = (name, detail = "", extra = {}) => ({ name, detail, ...extra });
 const golf1 = [
   ck("Half-kneeling Pallof press", "3 x 10 / side, 2 s pause"),
   ck("Half-kneeling cable chop (high to low)", "2 x 10 / side, light and slow"),
@@ -139,8 +139,8 @@ const stretch = [
   ck("Hip flexors", "Half-kneeling hip flexor stretch, couch stretch, or standing lunge reach. 30-45 s / side"),
   ck("Hamstrings", "Supine strap hamstring stretch, standing toe-reach with soft knees, or seated single-leg fold. 30-45 s / side"),
   ck("Glutes", "Figure-4 stretch on your back, seated cross-leg lean, or pigeon pose. 30-45 s / side"),
-  ck("Thoracic spine (open books)", "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side"),
-  ck("Hip rotation (90/90)", "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side"),
+  ck("Thoracic spine (open books)", "Open-book rotation on your side, thread-the-needle, or foam roller thoracic extension. 8 slow reps / side", { skipWhen: "golf" }),
+  ck("Hip rotation (90/90)", "90/90 hold with a tall chest, 90/90 hip switches, or adductor rock-back. 6-8 reps / side", { skipWhen: "golf" }),
   ck("Lats", "Kneeling child's pose reach, bench or doorway lat stretch, or hanging from a bar. 30-45 s"),
   ck("Chest and front delts", "Doorway pec stretch, corner stretch with elbow low, or foam-roller chest opener. 30 s / side"),
   ck("Forearm flexors and extensors", "Wrist flexor stretch (arm straight, palm up), wrist extensor stretch (palm down), or prayer stretch. 20-30 s each. Golf elbow area"),

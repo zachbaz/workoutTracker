@@ -113,3 +113,9 @@ test("checklists and runs are well formed", () => {
   }
   for (const w of [1, 5, 9]) assert.ok(program.runs.tue[w], `tue run week ${w}`);
 });
+
+test("stretch items that the golf block already covers are marked to skip on golf days", () => {
+  const skipped = program.sessions.stretch.phases[1].filter((i) => i.skipWhen === "golf").map((i) => i.name);
+  assert.deepEqual(skipped, ["Thoracic spine (open books)", "Hip rotation (90/90)"]);
+  for (const i of program.sessions.stretch.phases[1]) if (i.skipWhen) assert.ok(program.sessions[i.skipWhen], i.name);
+});
