@@ -74,7 +74,7 @@
   }
   const daySchedule = (week, i) => (P().schedule[String(week)] || P().schedule.default)[i];
 
-  function resolveSession(key, week) {
+  function resolveSession(key, week, date) {
     const s = P().sessions[key];
     const w = weekInfo(week);
     if (!s) return null;
@@ -87,7 +87,12 @@
       if (w.deload) exercises.forEach((e) => { e.sets = Math.max(1, e.sets - 1); });
       return Object.assign({}, s, { key, exercises });
     }
-    if (s.type === 'checklist') return Object.assign({}, s, { key, items: s.phases[w.phase] });
+    if (s.type === 'checklist') {
+      // Skip items another session that day already covers (e.g. the stretch list repeats the golf block's open books and 90/90s).
+      const info = date ? dateInfo(date) : null;
+      const today = info ? daySchedule(info.week, info.dayIdx).items : [];
+      return Object.assign({}, s, { key, items: s.phases[w.phase].filter((i) => !(i.skipWhen && today.includes(i.skipWhen))) });
+    }
     return Object.assign({}, s, { key, plan: ((P().runs || {})[s.runKey] || {})[week] || '' });
   }
   function findEx(id, week) {
@@ -110,7 +115,7 @@
     const id = logId(date, key);
     if (state.logs[id]) return state.logs[id];
     const info = dateInfo(date);
-    const s = resolveSession(key, info.week);
+    const s = resolveSession(key, info.week, date);
     const log = { id, date, week: info.week, key, name: s.name, type: s.type, note: '', done: false, updatedAt: new Date().toISOString() };
     if (s.type === 'lift') log.exercises = s.exercises.map((e) => ({ id: e.id, name: e.name, planned: e.sets, reps: e.reps, sets: [], note: '' }));
     if (s.type === 'checklist') log.items = s.items.map((i) => ({ name: i.name, done: false }));
@@ -244,14 +249,14 @@
     if (!info) return `${back('#/', 'Week')}<p class="pad muted">That date is outside the 12-week program. Check your start date in Settings.</p>`;
     const sch = daySchedule(info.week, info.dayIdx);
     const cards = sch.items.map((k) => {
-      const s = resolveSession(k, info.week);
+      const s = resolveSession(k, info.week, date);
       const lg = state.logs[logId(date, k)];
       let prog = '';
       if (s.type === 'lift') {
         const n = lg ? lg.exercises.filter((e) => e.sets.some((x) => num(x.r) > 0)).length : 0;
         prog = `${n}/${s.exercises.length} exercises logged`;
       } else if (s.type === 'checklist') {
-        prog = `${lg ? lg.items.filter((i) => i.done).length : 0}/${s.items.length} done`;
+        prog = `${lg ? lg.items.filter((i) => i.done && s.items.some((x) => x.name === i.name)).length : 0}/${s.items.length} done`;
       } else {
         prog = s.plan || '';
       }
@@ -336,9 +341,10 @@
 
   function viewChecklist(date, key, info, s) {
     const log = state.logs[logId(date, key)];
-    const items = s.items.map((it, i) => {
-      const done = log && log.items[i] && log.items[i].done;
-      return `<label class="check ${done ? 'done' : ''}" data-i="${i}"><input type="checkbox" ${done ? 'checked' : ''}><div><div>${esc(it.name)}</div>${it.detail ? `<div class="muted small">${esc(it.detail)}</div>` : ''}</div></label>`;
+    const items = s.items.map((it) => {
+      const li = log && log.items.find((x) => x.name === it.name);
+      const done = li && li.done;
+      return `<label class="check ${done ? 'done' : ''}" data-name="${esc(it.name)}"><input type="checkbox" ${done ? 'checked' : ''}><div><div>${esc(it.name)}</div>${it.detail ? `<div class="muted small">${esc(it.detail)}</div>` : ''}</div></label>`;
     }).join('');
     return `${back(`#/day/${date}`, dowOf(date))}<h1>${esc(s.name)}</h1><div class="muted">${esc(s.focus)}</div>
       <div class="card list">${items}</div>${sessionFooter(log)}`;
@@ -368,7 +374,7 @@
 
   function viewSession(date, key) {
     const info = dateInfo(date);
-    const s = info && P().sessions[key] ? resolveSession(key, info.week) : null;
+    const s = info && P().sessions[key] ? resolveSession(key, info.week, date) : null;
     if (!s) return `${back('#/', 'Week')}<p class="pad muted">Session not found.</p>`;
     if (s.type === 'lift') return viewLift(date, key, info, s);
     if (s.type === 'checklist') return viewChecklist(date, key, info, s);
@@ -464,6 +470,13 @@
       const info = dateInfo(c.date);
       const def = resolveSession(c.key, info.week).exercises.find((x) => x.id === exEl.dataset.ex);
       t.closest('.set').className = `set ${statusOf(t.closest('.set').querySelector('.r').value, def.reps)}`;
+      if (t.classList.contains('w')) { // carry a changed weight to the sets still to do (no reps logged yet)
+        let after = false;
+        for (const row of exEl.querySelectorAll('.set')) {
+          if (row === t.closest('.set')) { after = true; continue; }
+          if (after && !row.querySelector('.r').value.trim()) row.querySelector('.w').value = t.value;
+        }
+      }
       saveExercise(exEl);
     } else if (t.matches('.exnote')) {
       saveExercise(t.closest('.ex'));
@@ -482,8 +495,10 @@
     if (t.id === 's-look') { state.settings.look = t.value; applyLook(); save(); return; }
     if (t.matches('.check input')) {
       const c = ctx(); const log = ensureLog(c.date, c.key);
-      const i = Number(t.closest('.check').dataset.i);
-      log.items[i].done = t.checked;
+      const name = t.closest('.check').dataset.name;
+      let item = log.items.find((x) => x.name === name);
+      if (!item) { item = { name, done: false }; log.items.push(item); }
+      item.done = t.checked;
       t.closest('.check').classList.toggle('done', t.checked);
       touch(log);
     }
